@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# Rebuilt by: python -m src.train_model
+models/*.pkl
+models/metrics.json
