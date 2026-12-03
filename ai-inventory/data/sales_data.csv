@@ -1,0 +1,733 @@
+date,product_name,quantity_sold,current_stock,price
+2026-06-01,Chocolate Cake,15,15,3500
+2026-06-01,Fruit Cake,3,5,3800
+2026-06-01,Red Velvet Cake,9,9,4000
+2026-06-01,Vanilla Cake,10,12,3000
+2026-06-02,Chocolate Cake,12,14,3500
+2026-06-02,Fruit Cake,4,7,3800
+2026-06-02,Red Velvet Cake,7,10,4000
+2026-06-02,Vanilla Cake,11,11,3000
+2026-06-03,Chocolate Cake,17,17,3500
+2026-06-03,Fruit Cake,7,7,3800
+2026-06-03,Red Velvet Cake,9,9,4000
+2026-06-03,Vanilla Cake,5,12,3000
+2026-06-04,Chocolate Cake,8,18,3500
+2026-06-04,Fruit Cake,3,8,3800
+2026-06-04,Red Velvet Cake,10,11,4000
+2026-06-04,Vanilla Cake,10,12,3000
+2026-06-05,Chocolate Cake,18,22,3500
+2026-06-05,Fruit Cake,8,8,3800
+2026-06-05,Red Velvet Cake,10,12,4000
+2026-06-05,Vanilla Cake,15,15,3000
+2026-06-06,Chocolate Cake,23,27,3500
+2026-06-06,Fruit Cake,12,12,3800
+2026-06-06,Red Velvet Cake,12,17,4000
+2026-06-06,Vanilla Cake,16,21,3000
+2026-06-07,Chocolate Cake,21,24,3500
+2026-06-07,Fruit Cake,7,10,3800
+2026-06-07,Red Velvet Cake,7,14,4000
+2026-06-07,Vanilla Cake,13,17,3000
+2026-06-08,Chocolate Cake,11,14,3500
+2026-06-08,Fruit Cake,3,5,3800
+2026-06-08,Red Velvet Cake,8,8,4000
+2026-06-08,Vanilla Cake,7,10,3000
+2026-06-09,Chocolate Cake,9,16,3500
+2026-06-09,Fruit Cake,5,5,3800
+2026-06-09,Red Velvet Cake,8,9,4000
+2026-06-09,Vanilla Cake,7,11,3000
+2026-06-10,Chocolate Cake,13,17,3500
+2026-06-10,Fruit Cake,7,7,3800
+2026-06-10,Red Velvet Cake,6,11,4000
+2026-06-10,Vanilla Cake,10,11,3000
+2026-06-11,Chocolate Cake,13,19,3500
+2026-06-11,Fruit Cake,7,8,3800
+2026-06-11,Red Velvet Cake,6,12,4000
+2026-06-11,Vanilla Cake,9,13,3000
+2026-06-12,Chocolate Cake,12,21,3500
+2026-06-12,Fruit Cake,6,8,3800
+2026-06-12,Red Velvet Cake,7,12,4000
+2026-06-12,Vanilla Cake,8,17,3000
+2026-06-13,Chocolate Cake,22,28,3500
+2026-06-13,Fruit Cake,5,11,3800
+2026-06-13,Red Velvet Cake,17,17,4000
+2026-06-13,Vanilla Cake,19,21,3000
+2026-06-14,Chocolate Cake,19,24,3500
+2026-06-14,Fruit Cake,3,11,3800
+2026-06-14,Red Velvet Cake,14,14,4000
+2026-06-14,Vanilla Cake,8,18,3000
+2026-06-15,Chocolate Cake,14,14,3500
+2026-06-15,Fruit Cake,3,5,3800
+2026-06-15,Red Velvet Cake,9,9,4000
+2026-06-15,Vanilla Cake,11,12,3000
+2026-06-16,Chocolate Cake,14,14,3500
+2026-06-16,Fruit Cake,4,5,3800
+2026-06-16,Red Velvet Cake,7,9,4000
+2026-06-16,Vanilla Cake,5,12,3000
+2026-06-17,Chocolate Cake,17,17,3500
+2026-06-17,Fruit Cake,2,7,3800
+2026-06-17,Red Velvet Cake,9,9,4000
+2026-06-17,Vanilla Cake,6,12,3000
+2026-06-18,Chocolate Cake,12,17,3500
+2026-06-18,Fruit Cake,3,7,3800
+2026-06-18,Red Velvet Cake,3,10,4000
+2026-06-18,Vanilla Cake,10,13,3000
+2026-06-19,Chocolate Cake,16,21,3500
+2026-06-19,Fruit Cake,7,10,3800
+2026-06-19,Red Velvet Cake,12,14,4000
+2026-06-19,Vanilla Cake,13,17,3000
+2026-06-20,Chocolate Cake,28,28,3500
+2026-06-20,Fruit Cake,10,10,3800
+2026-06-20,Red Velvet Cake,14,15,4000
+2026-06-20,Vanilla Cake,13,20,3000
+2026-06-21,Chocolate Cake,24,25,3500
+2026-06-21,Fruit Cake,10,10,3800
+2026-06-21,Red Velvet Cake,12,16,4000
+2026-06-21,Vanilla Cake,17,17,3000
+2026-06-22,Chocolate Cake,10,16,3500
+2026-06-22,Fruit Cake,4,5,3800
+2026-06-22,Red Velvet Cake,9,9,4000
+2026-06-22,Vanilla Cake,11,11,3000
+2026-06-23,Chocolate Cake,14,14,3500
+2026-06-23,Fruit Cake,2,6,3800
+2026-06-23,Red Velvet Cake,8,8,4000
+2026-06-23,Vanilla Cake,10,12,3000
+2026-06-24,Chocolate Cake,8,17,3500
+2026-06-24,Fruit Cake,3,6,3800
+2026-06-24,Red Velvet Cake,7,9,4000
+2026-06-24,Vanilla Cake,6,11,3000
+2026-06-25,Chocolate Cake,11,20,3500
+2026-06-25,Fruit Cake,7,7,3800
+2026-06-25,Red Velvet Cake,9,13,4000
+2026-06-25,Vanilla Cake,16,16,3000
+2026-06-26,Chocolate Cake,15,24,3500
+2026-06-26,Fruit Cake,6,11,3800
+2026-06-26,Red Velvet Cake,11,14,4000
+2026-06-26,Vanilla Cake,13,18,3000
+2026-06-27,Chocolate Cake,32,32,3500
+2026-06-27,Fruit Cake,11,11,3800
+2026-06-27,Red Velvet Cake,20,20,4000
+2026-06-27,Vanilla Cake,24,24,3000
+2026-06-28,Chocolate Cake,29,29,3500
+2026-06-28,Fruit Cake,8,11,3800
+2026-06-28,Red Velvet Cake,16,16,4000
+2026-06-28,Vanilla Cake,16,19,3000
+2026-06-29,Chocolate Cake,18,18,3500
+2026-06-29,Fruit Cake,6,6,3800
+2026-06-29,Red Velvet Cake,8,11,4000
+2026-06-29,Vanilla Cake,7,12,3000
+2026-06-30,Chocolate Cake,18,18,3500
+2026-06-30,Fruit Cake,6,6,3800
+2026-06-30,Red Velvet Cake,8,10,4000
+2026-06-30,Vanilla Cake,12,12,3000
+2026-07-01,Chocolate Cake,17,17,3500
+2026-07-01,Fruit Cake,1,6,3800
+2026-07-01,Red Velvet Cake,9,9,4000
+2026-07-01,Vanilla Cake,6,11,3000
+2026-07-02,Chocolate Cake,15,17,3500
+2026-07-02,Fruit Cake,5,8,3800
+2026-07-02,Red Velvet Cake,4,12,4000
+2026-07-02,Vanilla Cake,12,14,3000
+2026-07-03,Chocolate Cake,23,23,3500
+2026-07-03,Fruit Cake,9,9,3800
+2026-07-03,Red Velvet Cake,8,12,4000
+2026-07-03,Vanilla Cake,9,15,3000
+2026-07-04,Chocolate Cake,22,27,3500
+2026-07-04,Fruit Cake,4,11,3800
+2026-07-04,Red Velvet Cake,14,17,4000
+2026-07-04,Vanilla Cake,10,21,3000
+2026-07-05,Chocolate Cake,19,25,3500
+2026-07-05,Fruit Cake,7,9,3800
+2026-07-05,Red Velvet Cake,13,14,4000
+2026-07-05,Vanilla Cake,11,18,3000
+2026-07-06,Chocolate Cake,9,16,3500
+2026-07-06,Fruit Cake,7,7,3800
+2026-07-06,Red Velvet Cake,8,8,4000
+2026-07-06,Vanilla Cake,7,12,3000
+2026-07-07,Chocolate Cake,7,15,3500
+2026-07-07,Fruit Cake,3,7,3800
+2026-07-07,Red Velvet Cake,7,9,4000
+2026-07-07,Vanilla Cake,6,12,3000
+2026-07-08,Chocolate Cake,16,16,3500
+2026-07-08,Fruit Cake,4,8,3800
+2026-07-08,Red Velvet Cake,8,10,4000
+2026-07-08,Vanilla Cake,11,11,3000
+2026-07-09,Chocolate Cake,13,19,3500
+2026-07-09,Fruit Cake,7,7,3800
+2026-07-09,Red Velvet Cake,7,11,4000
+2026-07-09,Vanilla Cake,9,12,3000
+2026-07-10,Chocolate Cake,22,22,3500
+2026-07-10,Fruit Cake,1,10,3800
+2026-07-10,Red Velvet Cake,9,14,4000
+2026-07-10,Vanilla Cake,9,15,3000
+2026-07-11,Chocolate Cake,17,28,3500
+2026-07-11,Fruit Cake,8,12,3800
+2026-07-11,Red Velvet Cake,7,16,4000
+2026-07-11,Vanilla Cake,14,21,3000
+2026-07-12,Chocolate Cake,23,24,3500
+2026-07-12,Fruit Cake,6,9,3800
+2026-07-12,Red Velvet Cake,13,16,4000
+2026-07-12,Vanilla Cake,12,18,3000
+2026-07-13,Chocolate Cake,16,16,3500
+2026-07-13,Fruit Cake,5,5,3800
+2026-07-13,Red Velvet Cake,4,8,4000
+2026-07-13,Vanilla Cake,5,12,3000
+2026-07-14,Chocolate Cake,14,17,3500
+2026-07-14,Fruit Cake,2,6,3800
+2026-07-14,Red Velvet Cake,5,10,4000
+2026-07-14,Vanilla Cake,8,12,3000
+2026-07-15,Chocolate Cake,17,17,3500
+2026-07-15,Fruit Cake,6,6,3800
+2026-07-15,Red Velvet Cake,9,9,4000
+2026-07-15,Vanilla Cake,7,11,3000
+2026-07-16,Chocolate Cake,9,17,3500
+2026-07-16,Fruit Cake,6,8,3800
+2026-07-16,Red Velvet Cake,7,11,4000
+2026-07-16,Vanilla Cake,9,13,3000
+2026-07-17,Chocolate Cake,14,23,3500
+2026-07-17,Fruit Cake,7,10,3800
+2026-07-17,Red Velvet Cake,12,12,4000
+2026-07-17,Vanilla Cake,11,17,3000
+2026-07-18,Chocolate Cake,18,28,3500
+2026-07-18,Fruit Cake,10,12,3800
+2026-07-18,Red Velvet Cake,14,16,4000
+2026-07-18,Vanilla Cake,18,19,3000
+2026-07-19,Chocolate Cake,23,24,3500
+2026-07-19,Fruit Cake,9,10,3800
+2026-07-19,Red Velvet Cake,14,14,4000
+2026-07-19,Vanilla Cake,15,18,3000
+2026-07-20,Chocolate Cake,14,14,3500
+2026-07-20,Fruit Cake,3,7,3800
+2026-07-20,Red Velvet Cake,10,10,4000
+2026-07-20,Vanilla Cake,11,11,3000
+2026-07-21,Chocolate Cake,12,17,3500
+2026-07-21,Fruit Cake,7,7,3800
+2026-07-21,Red Velvet Cake,9,9,4000
+2026-07-21,Vanilla Cake,12,12,3000
+2026-07-22,Chocolate Cake,10,15,3500
+2026-07-22,Fruit Cake,7,8,3800
+2026-07-22,Red Velvet Cake,4,11,4000
+2026-07-22,Vanilla Cake,10,11,3000
+2026-07-23,Chocolate Cake,18,18,3500
+2026-07-23,Fruit Cake,7,7,3800
+2026-07-23,Red Velvet Cake,6,11,4000
+2026-07-23,Vanilla Cake,8,14,3000
+2026-07-24,Chocolate Cake,21,22,3500
+2026-07-24,Fruit Cake,5,9,3800
+2026-07-24,Red Velvet Cake,12,12,4000
+2026-07-24,Vanilla Cake,16,16,3000
+2026-07-25,Chocolate Cake,26,31,3500
+2026-07-25,Fruit Cake,11,11,3800
+2026-07-25,Red Velvet Cake,14,19,4000
+2026-07-25,Vanilla Cake,20,22,3000
+2026-07-26,Chocolate Cake,27,27,3500
+2026-07-26,Fruit Cake,11,11,3800
+2026-07-26,Red Velvet Cake,14,16,4000
+2026-07-26,Vanilla Cake,21,22,3000
+2026-07-27,Chocolate Cake,13,18,3500
+2026-07-27,Fruit Cake,6,8,3800
+2026-07-27,Red Velvet Cake,8,9,4000
+2026-07-27,Vanilla Cake,10,11,3000
+2026-07-28,Chocolate Cake,6,18,3500
+2026-07-28,Fruit Cake,6,8,3800
+2026-07-28,Red Velvet Cake,7,12,4000
+2026-07-28,Vanilla Cake,14,14,3000
+2026-07-29,Chocolate Cake,18,20,3500
+2026-07-29,Fruit Cake,6,9,3800
+2026-07-29,Red Velvet Cake,5,10,4000
+2026-07-29,Vanilla Cake,7,15,3000
+2026-07-30,Chocolate Cake,18,22,3500
+2026-07-30,Fruit Cake,5,7,3800
+2026-07-30,Red Velvet Cake,10,12,4000
+2026-07-30,Vanilla Cake,12,16,3000
+2026-07-31,Chocolate Cake,26,26,3500
+2026-07-31,Fruit Cake,7,9,3800
+2026-07-31,Red Velvet Cake,11,16,4000
+2026-07-31,Vanilla Cake,18,18,3000
+2026-08-01,Chocolate Cake,18,28,3500
+2026-08-01,Fruit Cake,6,12,3800
+2026-08-01,Red Velvet Cake,12,16,4000
+2026-08-01,Vanilla Cake,10,21,3000
+2026-08-02,Chocolate Cake,15,24,3500
+2026-08-02,Fruit Cake,10,10,3800
+2026-08-02,Red Velvet Cake,9,15,4000
+2026-08-02,Vanilla Cake,11,17,3000
+2026-08-03,Chocolate Cake,12,15,3500
+2026-08-03,Fruit Cake,7,7,3800
+2026-08-03,Red Velvet Cake,3,10,4000
+2026-08-03,Vanilla Cake,2,10,3000
+2026-08-04,Chocolate Cake,15,15,3500
+2026-08-04,Fruit Cake,4,8,3800
+2026-08-04,Red Velvet Cake,11,11,4000
+2026-08-04,Vanilla Cake,10,11,3000
+2026-08-05,Chocolate Cake,16,16,3500
+2026-08-05,Fruit Cake,4,7,3800
+2026-08-05,Red Velvet Cake,8,9,4000
+2026-08-05,Vanilla Cake,11,11,3000
+2026-08-06,Chocolate Cake,18,18,3500
+2026-08-06,Fruit Cake,4,7,3800
+2026-08-06,Red Velvet Cake,6,10,4000
+2026-08-06,Vanilla Cake,10,14,3000
+2026-08-07,Chocolate Cake,18,23,3500
+2026-08-07,Fruit Cake,6,9,3800
+2026-08-07,Red Velvet Cake,8,15,4000
+2026-08-07,Vanilla Cake,10,17,3000
+2026-08-08,Chocolate Cake,23,29,3500
+2026-08-08,Fruit Cake,7,10,3800
+2026-08-08,Red Velvet Cake,13,17,4000
+2026-08-08,Vanilla Cake,17,21,3000
+2026-08-09,Chocolate Cake,21,24,3500
+2026-08-09,Fruit Cake,9,10,3800
+2026-08-09,Red Velvet Cake,12,16,4000
+2026-08-09,Vanilla Cake,9,19,3000
+2026-08-10,Chocolate Cake,7,14,3500
+2026-08-10,Fruit Cake,2,7,3800
+2026-08-10,Red Velvet Cake,7,8,4000
+2026-08-10,Vanilla Cake,10,10,3000
+2026-08-11,Chocolate Cake,15,16,3500
+2026-08-11,Fruit Cake,7,8,3800
+2026-08-11,Red Velvet Cake,9,9,4000
+2026-08-11,Vanilla Cake,5,12,3000
+2026-08-12,Chocolate Cake,14,18,3500
+2026-08-12,Fruit Cake,5,7,3800
+2026-08-12,Red Velvet Cake,5,10,4000
+2026-08-12,Vanilla Cake,11,12,3000
+2026-08-13,Chocolate Cake,16,19,3500
+2026-08-13,Fruit Cake,5,9,3800
+2026-08-13,Red Velvet Cake,5,12,4000
+2026-08-13,Vanilla Cake,10,15,3000
+2026-08-14,Chocolate Cake,18,24,3500
+2026-08-14,Fruit Cake,5,8,3800
+2026-08-14,Red Velvet Cake,7,15,4000
+2026-08-14,Vanilla Cake,18,18,3000
+2026-08-15,Chocolate Cake,18,29,3500
+2026-08-15,Fruit Cake,5,10,3800
+2026-08-15,Red Velvet Cake,11,17,4000
+2026-08-15,Vanilla Cake,16,20,3000
+2026-08-16,Chocolate Cake,24,24,3500
+2026-08-16,Fruit Cake,5,10,3800
+2026-08-16,Red Velvet Cake,4,14,4000
+2026-08-16,Vanilla Cake,18,18,3000
+2026-08-17,Chocolate Cake,12,14,3500
+2026-08-17,Fruit Cake,4,6,3800
+2026-08-17,Red Velvet Cake,5,9,4000
+2026-08-17,Vanilla Cake,3,11,3000
+2026-08-18,Chocolate Cake,11,15,3500
+2026-08-18,Fruit Cake,3,6,3800
+2026-08-18,Red Velvet Cake,9,9,4000
+2026-08-18,Vanilla Cake,13,13,3000
+2026-08-19,Chocolate Cake,14,17,3500
+2026-08-19,Fruit Cake,6,6,3800
+2026-08-19,Red Velvet Cake,8,10,4000
+2026-08-19,Vanilla Cake,8,11,3000
+2026-08-20,Chocolate Cake,16,19,3500
+2026-08-20,Fruit Cake,6,8,3800
+2026-08-20,Red Velvet Cake,9,12,4000
+2026-08-20,Vanilla Cake,6,13,3000
+2026-08-21,Chocolate Cake,20,22,3500
+2026-08-21,Fruit Cake,5,8,3800
+2026-08-21,Red Velvet Cake,7,14,4000
+2026-08-21,Vanilla Cake,17,17,3000
+2026-08-22,Chocolate Cake,28,29,3500
+2026-08-22,Fruit Cake,10,10,3800
+2026-08-22,Red Velvet Cake,17,17,4000
+2026-08-22,Vanilla Cake,21,21,3000
+2026-08-23,Chocolate Cake,17,25,3500
+2026-08-23,Fruit Cake,4,9,3800
+2026-08-23,Red Velvet Cake,9,14,4000
+2026-08-23,Vanilla Cake,17,19,3000
+2026-08-24,Chocolate Cake,16,16,3500
+2026-08-24,Fruit Cake,5,6,3800
+2026-08-24,Red Velvet Cake,8,8,4000
+2026-08-24,Vanilla Cake,4,11,3000
+2026-08-25,Chocolate Cake,15,19,3500
+2026-08-25,Fruit Cake,4,7,3800
+2026-08-25,Red Velvet Cake,6,10,4000
+2026-08-25,Vanilla Cake,12,14,3000
+2026-08-26,Chocolate Cake,18,18,3500
+2026-08-26,Fruit Cake,7,8,3800
+2026-08-26,Red Velvet Cake,9,11,4000
+2026-08-26,Vanilla Cake,9,15,3000
+2026-08-27,Chocolate Cake,20,20,3500
+2026-08-27,Fruit Cake,6,9,3800
+2026-08-27,Red Velvet Cake,8,12,4000
+2026-08-27,Vanilla Cake,11,15,3000
+2026-08-28,Chocolate Cake,19,25,3500
+2026-08-28,Fruit Cake,8,9,3800
+2026-08-28,Red Velvet Cake,15,16,4000
+2026-08-28,Vanilla Cake,18,18,3000
+2026-08-29,Chocolate Cake,26,33,3500
+2026-08-29,Fruit Cake,9,14,3800
+2026-08-29,Red Velvet Cake,11,18,4000
+2026-08-29,Vanilla Cake,23,25,3000
+2026-08-30,Chocolate Cake,28,28,3500
+2026-08-30,Fruit Cake,10,10,3800
+2026-08-30,Red Velvet Cake,17,17,4000
+2026-08-30,Vanilla Cake,21,21,3000
+2026-08-31,Chocolate Cake,9,17,3500
+2026-08-31,Fruit Cake,7,8,3800
+2026-08-31,Red Velvet Cake,7,11,4000
+2026-08-31,Vanilla Cake,9,12,3000
+2026-09-01,Chocolate Cake,10,16,3500
+2026-09-01,Fruit Cake,3,6,3800
+2026-09-01,Red Velvet Cake,10,10,4000
+2026-09-01,Vanilla Cake,8,12,3000
+2026-09-02,Chocolate Cake,15,18,3500
+2026-09-02,Fruit Cake,3,6,3800
+2026-09-02,Red Velvet Cake,6,9,4000
+2026-09-02,Vanilla Cake,7,12,3000
+2026-09-03,Chocolate Cake,13,18,3500
+2026-09-03,Fruit Cake,7,7,3800
+2026-09-03,Red Velvet Cake,6,11,4000
+2026-09-03,Vanilla Cake,10,15,3000
+2026-09-04,Chocolate Cake,17,24,3500
+2026-09-04,Fruit Cake,4,10,3800
+2026-09-04,Red Velvet Cake,6,15,4000
+2026-09-04,Vanilla Cake,8,17,3000
+2026-09-05,Chocolate Cake,23,29,3500
+2026-09-05,Fruit Cake,3,11,3800
+2026-09-05,Red Velvet Cake,13,18,4000
+2026-09-05,Vanilla Cake,10,22,3000
+2026-09-06,Chocolate Cake,14,26,3500
+2026-09-06,Fruit Cake,8,9,3800
+2026-09-06,Red Velvet Cake,8,14,4000
+2026-09-06,Vanilla Cake,16,19,3000
+2026-09-07,Chocolate Cake,13,15,3500
+2026-09-07,Fruit Cake,3,6,3800
+2026-09-07,Red Velvet Cake,5,10,4000
+2026-09-07,Vanilla Cake,8,11,3000
+2026-09-08,Chocolate Cake,15,16,3500
+2026-09-08,Fruit Cake,5,7,3800
+2026-09-08,Red Velvet Cake,8,10,4000
+2026-09-08,Vanilla Cake,11,12,3000
+2026-09-09,Chocolate Cake,10,18,3500
+2026-09-09,Fruit Cake,3,8,3800
+2026-09-09,Red Velvet Cake,7,9,4000
+2026-09-09,Vanilla Cake,11,12,3000
+2026-09-10,Chocolate Cake,16,20,3500
+2026-09-10,Fruit Cake,8,9,3800
+2026-09-10,Red Velvet Cake,12,12,4000
+2026-09-10,Vanilla Cake,6,13,3000
+2026-09-11,Chocolate Cake,13,24,3500
+2026-09-11,Fruit Cake,6,9,3800
+2026-09-11,Red Velvet Cake,13,13,4000
+2026-09-11,Vanilla Cake,17,17,3000
+2026-09-12,Chocolate Cake,24,29,3500
+2026-09-12,Fruit Cake,9,12,3800
+2026-09-12,Red Velvet Cake,8,18,4000
+2026-09-12,Vanilla Cake,21,21,3000
+2026-09-13,Chocolate Cake,26,27,3500
+2026-09-13,Fruit Cake,7,11,3800
+2026-09-13,Red Velvet Cake,16,16,4000
+2026-09-13,Vanilla Cake,18,19,3000
+2026-09-14,Chocolate Cake,12,15,3500
+2026-09-14,Fruit Cake,6,6,3800
+2026-09-14,Red Velvet Cake,6,9,4000
+2026-09-14,Vanilla Cake,10,10,3000
+2026-09-15,Chocolate Cake,7,15,3500
+2026-09-15,Fruit Cake,3,6,3800
+2026-09-15,Red Velvet Cake,6,11,4000
+2026-09-15,Vanilla Cake,8,12,3000
+2026-09-16,Chocolate Cake,16,16,3500
+2026-09-16,Fruit Cake,4,6,3800
+2026-09-16,Red Velvet Cake,8,11,4000
+2026-09-16,Vanilla Cake,13,14,3000
+2026-09-17,Chocolate Cake,19,20,3500
+2026-09-17,Fruit Cake,7,7,3800
+2026-09-17,Red Velvet Cake,12,12,4000
+2026-09-17,Vanilla Cake,8,15,3000
+2026-09-18,Chocolate Cake,19,22,3500
+2026-09-18,Fruit Cake,7,8,3800
+2026-09-18,Red Velvet Cake,11,13,4000
+2026-09-18,Vanilla Cake,16,16,3000
+2026-09-19,Chocolate Cake,26,28,3500
+2026-09-19,Fruit Cake,5,12,3800
+2026-09-19,Red Velvet Cake,14,17,4000
+2026-09-19,Vanilla Cake,15,22,3000
+2026-09-20,Chocolate Cake,15,25,3500
+2026-09-20,Fruit Cake,10,10,3800
+2026-09-20,Red Velvet Cake,9,15,4000
+2026-09-20,Vanilla Cake,12,18,3000
+2026-09-21,Chocolate Cake,12,15,3500
+2026-09-21,Fruit Cake,6,7,3800
+2026-09-21,Red Velvet Cake,5,8,4000
+2026-09-21,Vanilla Cake,9,11,3000
+2026-09-22,Chocolate Cake,12,17,3500
+2026-09-22,Fruit Cake,4,8,3800
+2026-09-22,Red Velvet Cake,9,10,4000
+2026-09-22,Vanilla Cake,5,13,3000
+2026-09-23,Chocolate Cake,15,16,3500
+2026-09-23,Fruit Cake,1,6,3800
+2026-09-23,Red Velvet Cake,3,10,4000
+2026-09-23,Vanilla Cake,8,13,3000
+2026-09-24,Chocolate Cake,18,18,3500
+2026-09-24,Fruit Cake,7,7,3800
+2026-09-24,Red Velvet Cake,6,12,4000
+2026-09-24,Vanilla Cake,12,14,3000
+2026-09-25,Chocolate Cake,25,25,3500
+2026-09-25,Fruit Cake,5,11,3800
+2026-09-25,Red Velvet Cake,16,17,4000
+2026-09-25,Vanilla Cake,17,18,3000
+2026-09-26,Chocolate Cake,27,32,3500
+2026-09-26,Fruit Cake,9,12,3800
+2026-09-26,Red Velvet Cake,10,20,4000
+2026-09-26,Vanilla Cake,23,24,3000
+2026-09-27,Chocolate Cake,28,29,3500
+2026-09-27,Fruit Cake,9,11,3800
+2026-09-27,Red Velvet Cake,14,17,4000
+2026-09-27,Vanilla Cake,17,22,3000
+2026-09-28,Chocolate Cake,14,17,3500
+2026-09-28,Fruit Cake,1,7,3800
+2026-09-28,Red Velvet Cake,10,10,4000
+2026-09-28,Vanilla Cake,9,13,3000
+2026-09-29,Chocolate Cake,13,18,3500
+2026-09-29,Fruit Cake,7,8,3800
+2026-09-29,Red Velvet Cake,10,10,4000
+2026-09-29,Vanilla Cake,10,13,3000
+2026-09-30,Chocolate Cake,14,20,3500
+2026-09-30,Fruit Cake,3,7,3800
+2026-09-30,Red Velvet Cake,10,13,4000
+2026-09-30,Vanilla Cake,10,13,3000
+2026-10-01,Chocolate Cake,12,20,3500
+2026-10-01,Fruit Cake,3,9,3800
+2026-10-01,Red Velvet Cake,9,11,4000
+2026-10-01,Vanilla Cake,14,14,3000
+2026-10-02,Chocolate Cake,23,23,3500
+2026-10-02,Fruit Cake,8,9,3800
+2026-10-02,Red Velvet Cake,12,14,4000
+2026-10-02,Vanilla Cake,15,17,3000
+2026-10-03,Chocolate Cake,21,29,3500
+2026-10-03,Fruit Cake,10,10,3800
+2026-10-03,Red Velvet Cake,17,17,4000
+2026-10-03,Vanilla Cake,16,21,3000
+2026-10-04,Chocolate Cake,17,25,3500
+2026-10-04,Fruit Cake,9,9,3800
+2026-10-04,Red Velvet Cake,7,14,4000
+2026-10-04,Vanilla Cake,20,20,3000
+2026-10-05,Chocolate Cake,11,16,3500
+2026-10-05,Fruit Cake,6,6,3800
+2026-10-05,Red Velvet Cake,4,10,4000
+2026-10-05,Vanilla Cake,11,12,3000
+2026-10-06,Chocolate Cake,16,17,3500
+2026-10-06,Fruit Cake,5,8,3800
+2026-10-06,Red Velvet Cake,6,9,4000
+2026-10-06,Vanilla Cake,5,13,3000
+2026-10-07,Chocolate Cake,10,18,3500
+2026-10-07,Fruit Cake,5,7,3800
+2026-10-07,Red Velvet Cake,9,9,4000
+2026-10-07,Vanilla Cake,6,12,3000
+2026-10-08,Chocolate Cake,17,18,3500
+2026-10-08,Fruit Cake,8,8,3800
+2026-10-08,Red Velvet Cake,5,10,4000
+2026-10-08,Vanilla Cake,13,13,3000
+2026-10-09,Chocolate Cake,23,23,3500
+2026-10-09,Fruit Cake,6,9,3800
+2026-10-09,Red Velvet Cake,6,15,4000
+2026-10-09,Vanilla Cake,14,17,3000
+2026-10-10,Chocolate Cake,29,29,3500
+2026-10-10,Fruit Cake,12,12,3800
+2026-10-10,Red Velvet Cake,16,16,4000
+2026-10-10,Vanilla Cake,21,21,3000
+2026-10-11,Chocolate Cake,25,25,3500
+2026-10-11,Fruit Cake,9,9,3800
+2026-10-11,Red Velvet Cake,17,17,4000
+2026-10-11,Vanilla Cake,20,20,3000
+2026-10-12,Chocolate Cake,13,15,3500
+2026-10-12,Fruit Cake,5,6,3800
+2026-10-12,Red Velvet Cake,7,11,4000
+2026-10-12,Vanilla Cake,9,13,3000
+2026-10-13,Chocolate Cake,16,16,3500
+2026-10-13,Fruit Cake,5,6,3800
+2026-10-13,Red Velvet Cake,7,10,4000
+2026-10-13,Vanilla Cake,6,11,3000
+2026-10-14,Chocolate Cake,8,16,3500
+2026-10-14,Fruit Cake,6,6,3800
+2026-10-14,Red Velvet Cake,9,12,4000
+2026-10-14,Vanilla Cake,10,13,3000
+2026-10-15,Chocolate Cake,14,19,3500
+2026-10-15,Fruit Cake,7,7,3800
+2026-10-15,Red Velvet Cake,8,13,4000
+2026-10-15,Vanilla Cake,10,13,3000
+2026-10-16,Chocolate Cake,20,23,3500
+2026-10-16,Fruit Cake,9,9,3800
+2026-10-16,Red Velvet Cake,13,13,4000
+2026-10-16,Vanilla Cake,12,17,3000
+2026-10-17,Chocolate Cake,24,29,3500
+2026-10-17,Fruit Cake,13,13,3800
+2026-10-17,Red Velvet Cake,17,18,4000
+2026-10-17,Vanilla Cake,13,23,3000
+2026-10-18,Chocolate Cake,25,25,3500
+2026-10-18,Fruit Cake,8,9,3800
+2026-10-18,Red Velvet Cake,10,17,4000
+2026-10-18,Vanilla Cake,20,20,3000
+2026-10-19,Chocolate Cake,9,15,3500
+2026-10-19,Fruit Cake,4,6,3800
+2026-10-19,Red Velvet Cake,9,9,4000
+2026-10-19,Vanilla Cake,13,13,3000
+2026-10-20,Chocolate Cake,14,17,3500
+2026-10-20,Fruit Cake,3,7,3800
+2026-10-20,Red Velvet Cake,5,11,4000
+2026-10-20,Vanilla Cake,13,13,3000
+2026-10-21,Chocolate Cake,10,18,3500
+2026-10-21,Fruit Cake,4,6,3800
+2026-10-21,Red Velvet Cake,12,12,4000
+2026-10-21,Vanilla Cake,8,12,3000
+2026-10-22,Chocolate Cake,12,18,3500
+2026-10-22,Fruit Cake,3,8,3800
+2026-10-22,Red Velvet Cake,9,11,4000
+2026-10-22,Vanilla Cake,13,15,3000
+2026-10-23,Chocolate Cake,23,23,3500
+2026-10-23,Fruit Cake,9,10,3800
+2026-10-23,Red Velvet Cake,10,13,4000
+2026-10-23,Vanilla Cake,16,16,3000
+2026-10-24,Chocolate Cake,28,30,3500
+2026-10-24,Fruit Cake,9,13,3800
+2026-10-24,Red Velvet Cake,12,18,4000
+2026-10-24,Vanilla Cake,18,23,3000
+2026-10-25,Chocolate Cake,23,31,3500
+2026-10-25,Fruit Cake,11,13,3800
+2026-10-25,Red Velvet Cake,14,18,4000
+2026-10-25,Vanilla Cake,22,22,3000
+2026-10-26,Chocolate Cake,18,18,3500
+2026-10-26,Fruit Cake,5,7,3800
+2026-10-26,Red Velvet Cake,10,11,4000
+2026-10-26,Vanilla Cake,11,14,3000
+2026-10-27,Chocolate Cake,17,20,3500
+2026-10-27,Fruit Cake,3,9,3800
+2026-10-27,Red Velvet Cake,8,11,4000
+2026-10-27,Vanilla Cake,10,15,3000
+2026-10-28,Chocolate Cake,15,21,3500
+2026-10-28,Fruit Cake,9,9,3800
+2026-10-28,Red Velvet Cake,8,11,4000
+2026-10-28,Vanilla Cake,9,14,3000
+2026-10-29,Chocolate Cake,22,22,3500
+2026-10-29,Fruit Cake,9,9,3800
+2026-10-29,Red Velvet Cake,14,14,4000
+2026-10-29,Vanilla Cake,16,16,3000
+2026-10-30,Chocolate Cake,16,27,3500
+2026-10-30,Fruit Cake,11,12,3800
+2026-10-30,Red Velvet Cake,13,17,4000
+2026-10-30,Vanilla Cake,14,21,3000
+2026-10-31,Chocolate Cake,33,33,3500
+2026-10-31,Fruit Cake,12,13,3800
+2026-10-31,Red Velvet Cake,17,21,4000
+2026-10-31,Vanilla Cake,15,26,3000
+2026-11-01,Chocolate Cake,13,25,3500
+2026-11-01,Fruit Cake,8,9,3800
+2026-11-01,Red Velvet Cake,13,16,4000
+2026-11-01,Vanilla Cake,17,20,3000
+2026-11-02,Chocolate Cake,12,16,3500
+2026-11-02,Fruit Cake,6,7,3800
+2026-11-02,Red Velvet Cake,6,11,4000
+2026-11-02,Vanilla Cake,10,11,3000
+2026-11-03,Chocolate Cake,4,16,3500
+2026-11-03,Fruit Cake,7,7,3800
+2026-11-03,Red Velvet Cake,8,9,4000
+2026-11-03,Vanilla Cake,7,12,3000
+2026-11-04,Chocolate Cake,10,16,3500
+2026-11-04,Fruit Cake,2,8,3800
+2026-11-04,Red Velvet Cake,11,12,4000
+2026-11-04,Vanilla Cake,11,14,3000
+2026-11-05,Chocolate Cake,18,18,3500
+2026-11-05,Fruit Cake,6,7,3800
+2026-11-05,Red Velvet Cake,5,11,4000
+2026-11-05,Vanilla Cake,7,14,3000
+2026-11-06,Chocolate Cake,19,23,3500
+2026-11-06,Fruit Cake,9,9,3800
+2026-11-06,Red Velvet Cake,10,14,4000
+2026-11-06,Vanilla Cake,10,16,3000
+2026-11-07,Chocolate Cake,22,31,3500
+2026-11-07,Fruit Cake,11,14,3800
+2026-11-07,Red Velvet Cake,10,18,4000
+2026-11-07,Vanilla Cake,18,23,3000
+2026-11-08,Chocolate Cake,16,26,3500
+2026-11-08,Fruit Cake,5,12,3800
+2026-11-08,Red Velvet Cake,17,17,4000
+2026-11-08,Vanilla Cake,15,20,3000
+2026-11-09,Chocolate Cake,11,16,3500
+2026-11-09,Fruit Cake,6,6,3800
+2026-11-09,Red Velvet Cake,4,10,4000
+2026-11-09,Vanilla Cake,9,13,3000
+2026-11-10,Chocolate Cake,4,16,3500
+2026-11-10,Fruit Cake,3,7,3800
+2026-11-10,Red Velvet Cake,4,9,4000
+2026-11-10,Vanilla Cake,11,12,3000
+2026-11-11,Chocolate Cake,16,18,3500
+2026-11-11,Fruit Cake,3,9,3800
+2026-11-11,Red Velvet Cake,9,10,4000
+2026-11-11,Vanilla Cake,12,13,3000
+2026-11-12,Chocolate Cake,15,19,3500
+2026-11-12,Fruit Cake,8,8,3800
+2026-11-12,Red Velvet Cake,8,12,4000
+2026-11-12,Vanilla Cake,14,14,3000
+2026-11-13,Chocolate Cake,15,25,3500
+2026-11-13,Fruit Cake,5,12,3800
+2026-11-13,Red Velvet Cake,11,15,4000
+2026-11-13,Vanilla Cake,16,16,3000
+2026-11-14,Chocolate Cake,21,31,3500
+2026-11-14,Fruit Cake,13,13,3800
+2026-11-14,Red Velvet Cake,15,19,4000
+2026-11-14,Vanilla Cake,16,23,3000
+2026-11-15,Chocolate Cake,17,26,3500
+2026-11-15,Fruit Cake,11,11,3800
+2026-11-15,Red Velvet Cake,15,15,4000
+2026-11-15,Vanilla Cake,10,18,3000
+2026-11-16,Chocolate Cake,9,16,3500
+2026-11-16,Fruit Cake,6,9,3800
+2026-11-16,Red Velvet Cake,6,11,4000
+2026-11-16,Vanilla Cake,7,11,3000
+2026-11-17,Chocolate Cake,10,16,3500
+2026-11-17,Fruit Cake,2,9,3800
+2026-11-17,Red Velvet Cake,4,10,4000
+2026-11-17,Vanilla Cake,12,12,3000
+2026-11-18,Chocolate Cake,18,18,3500
+2026-11-18,Fruit Cake,8,8,3800
+2026-11-18,Red Velvet Cake,11,11,4000
+2026-11-18,Vanilla Cake,12,13,3000
+2026-11-19,Chocolate Cake,15,20,3500
+2026-11-19,Fruit Cake,8,9,3800
+2026-11-19,Red Velvet Cake,10,13,4000
+2026-11-19,Vanilla Cake,15,15,3000
+2026-11-20,Chocolate Cake,25,25,3500
+2026-11-20,Fruit Cake,13,13,3800
+2026-11-20,Red Velvet Cake,15,15,4000
+2026-11-20,Vanilla Cake,14,18,3000
+2026-11-21,Chocolate Cake,31,31,3500
+2026-11-21,Fruit Cake,6,15,3800
+2026-11-21,Red Velvet Cake,19,19,4000
+2026-11-21,Vanilla Cake,17,23,3000
+2026-11-22,Chocolate Cake,16,27,3500
+2026-11-22,Fruit Cake,7,13,3800
+2026-11-22,Red Velvet Cake,12,15,4000
+2026-11-22,Vanilla Cake,8,19,3000
+2026-11-23,Chocolate Cake,11,15,3500
+2026-11-23,Fruit Cake,6,7,3800
+2026-11-23,Red Velvet Cake,9,9,4000
+2026-11-23,Vanilla Cake,12,13,3000
+2026-11-24,Chocolate Cake,10,16,3500
+2026-11-24,Fruit Cake,6,10,3800
+2026-11-24,Red Velvet Cake,6,11,4000
+2026-11-24,Vanilla Cake,13,13,3000
+2026-11-25,Chocolate Cake,16,21,3500
+2026-11-25,Fruit Cake,9,10,3800
+2026-11-25,Red Velvet Cake,9,12,4000
+2026-11-25,Vanilla Cake,14,14,3000
+2026-11-26,Chocolate Cake,19,21,3500
+2026-11-26,Fruit Cake,11,11,3800
+2026-11-26,Red Velvet Cake,8,13,4000
+2026-11-26,Vanilla Cake,10,15,3000
+2026-11-27,Chocolate Cake,21,26,3500
+2026-11-27,Fruit Cake,9,15,3800
+2026-11-27,Red Velvet Cake,15,16,4000
+2026-11-27,Vanilla Cake,13,19,3000
+2026-11-28,Chocolate Cake,15,35,3500
+2026-11-28,Fruit Cake,13,19,3800
+2026-11-28,Red Velvet Cake,20,21,4000
+2026-11-28,Vanilla Cake,25,26,3000
+2026-11-29,Chocolate Cake,23,32,3500
+2026-11-29,Fruit Cake,9,15,3800
+2026-11-29,Red Velvet Cake,18,18,4000
+2026-11-29,Vanilla Cake,19,23,3000
+2026-11-30,Chocolate Cake,13,19,3500
+2026-11-30,Fruit Cake,6,9,3800
+2026-11-30,Red Velvet Cake,8,12,4000
+2026-11-30,Vanilla Cake,11,13,3000
