@@ -1,0 +1,21 @@
+/* Defneyy Bakery shared design tokens + components (matches the customer pages). */
+:root{--dark:#2D160D;--nav:#6B371B;--deep:#3D1E10;--accent:#A75D2A;--accent-d:#854b22;--btn:#31180F;--bg:#F8F4EC;--card:#fff;--line:#EAE1D3;--soft:#FAF6ED;--muted:#6E655F}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#2C1810}
+.font-serif{font-family:'Playfair Display',serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #2c18100d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:12px;padding:.65rem 1.1rem;font-size:.8rem;font-weight:600;transition:.2s;cursor:pointer}
+.btn-primary{background:var(--btn);color:#fff}.btn-primary:hover{background:#4A2511}
+.btn-accent{background:#9E5A2A;color:#fff}.btn-accent:hover{background:var(--accent-d)}
+.btn-outline{border:1px solid #8C5A23;color:#8C5A23}.btn-outline:hover{background:#8C5A23;color:#fff}
+.field{width:100%;background:#FAF5EE;border:1px solid #E5DAD0;border-radius:12px;padding:.65rem .9rem;font-size:.8rem;outline:none}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #A75D2A18}
+.badge{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.2rem .7rem;font-size:.7rem;font-weight:600;border:1px solid transparent}
+.b-pending{background:#FFF9EE;color:#B56727;border-color:#FDE68A}.b-confirmed{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE}
+.b-prep{background:#FDF3E7;color:#A75D2A;border-color:#EED9C1}.b-ready{background:#E6F4EA;color:#137333;border-color:#CEEAD6}
+.b-delivered{background:#F1F3F5;color:#495057;border-color:#DEE2E6}.b-low{background:#FDF2F2;color:#B91C1C;border-color:#FCA5A5}
+.b-ok{background:#E6F4EA;color:#137333;border-color:#CEEAD6}.b-excess{background:#FFF4D9;color:#B87D17;border-color:#F3E0B5}.b-na{background:#F1F3F5;color:#6E655F;border-color:#DEE2E6}
+.side-link{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-radius:12px;font-size:.85rem;font-weight:500;color:#f9f5eecc;white-space:nowrap}
+.side-link:hover,.side-link.active{background:var(--deep);color:#fff}
+.tab{padding:.45rem .9rem;border-radius:10px;font-size:.75rem;font-weight:600;color:var(--muted)}.tab.active{background:#3B1E13;color:#fff}
+th{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
