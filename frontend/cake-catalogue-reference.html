@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +16,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -272,7 +271,7 @@ body {
 
             <div class="text-center">
 
-                <div class="font-serif text-3xl font-bold">04</div>
+                <div id="flavourCount" class="font-serif text-3xl font-bold">04</div>
                 <div class="text-xs text-[#6E655F]">Signature Flavours</div>
 
             </div>
@@ -884,6 +883,7 @@ body {
 
 
 <!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
 <script>
 
 // =====================================
@@ -934,6 +934,7 @@ mobileLinks.forEach(link => {
 function updateCartCount() {
 
     const cartCount = document.getElementById("cartCount");
+    if (!cartCount) return;
 
     let cart = [];
 
@@ -972,8 +973,6 @@ const searchBtn = document.getElementById("searchBtn");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-const cakeCards = document.querySelectorAll(".cake-card");
-
 const resultCount = document.getElementById("resultCount");
 
 const noResults = document.getElementById("noResults");
@@ -985,19 +984,103 @@ const resetSearch = document.getElementById("resetSearch");
 let currentFilter = "all";
 
 
+// RENDER PRODUCTS FROM MONGODB
+
+function renderProducts(products) {
+    const esc = Bakery.esc;
+    const flavourCountEl = document.getElementById("flavourCount");
+    if (flavourCountEl) {
+        flavourCountEl.textContent = String(products.length).padStart(2, "0");
+    }
+
+    cakeGrid.innerHTML = products.map(p => {
+        const m = Bakery.Products.meta(p);
+        const searchText = [p.name, m.subtitle, m.searchTags, p.category].join(" ").toLowerCase();
+        const weightLabel = p.weightKg ? `${p.weightKg} kg` : "";
+
+        return `
+        <article class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4 flex flex-col justify-between shadow-sm"
+                 data-name="${esc(searchText)}"
+                 data-category="${esc(p.category)}">
+
+            <div>
+
+                <div class="relative rounded-xl overflow-hidden mb-4 bg-[#F2ECE1] h-52">
+
+                    <span class="absolute top-3 left-3 ${m.badgeBg} text-xs font-bold px-3 py-1 rounded-md">
+
+                        <i class="fa-solid ${m.badgeIcon} mr-1"></i>
+                        ${esc(m.badge)}
+
+                    </span>
+
+                    <img src="${esc(m.image)}"
+                         alt="${esc(p.name)}"
+                         class="w-full h-full object-cover">
+
+                </div>
+
+                <div class="flex justify-between text-xs font-semibold text-[#A25723] uppercase mb-1">
+
+                    <span>${esc(m.subtitle)}</span>
+                    <span class="text-[#7A6E65]">${esc(weightLabel)}</span>
+
+                </div>
+
+                <h3 class="font-serif text-xl font-bold mb-2">
+
+                    ${esc(p.name)}
+
+                </h3>
+
+                <p class="text-[#6E655F] text-xs leading-relaxed mb-4">
+
+                    ${esc(m.description)}
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <div class="flex justify-between items-center mb-3 text-xs">
+
+                    <span>Starting from</span>
+                    <span class="font-serif text-lg font-bold">${Bakery.Store.money(p.price)}</span>
+
+                </div>
+
+                <a href="cake-customization-ui.html?cake=${encodeURIComponent(p.id)}"
+                   class="block text-center bg-[#24130C] hover:bg-[#3D2115] text-white py-3 rounded-xl text-sm">
+
+                    <i class="fa-solid fa-wand-magic-sparkles text-[#D68C45] mr-2"></i>
+                    Customize
+
+                </a>
+
+            </div>
+
+        </article>`;
+    }).join("");
+
+    filterCakes();
+}
+
+
 // FILTER FUNCTION
 
 function filterCakes() {
 
     const searchValue = searchInput.value.toLowerCase().trim();
+    const cakeCards = cakeGrid.querySelectorAll(".cake-card");
 
     let visibleCount = 0;
 
     cakeCards.forEach(card => {
 
-        const cakeName = card.dataset.name.toLowerCase();
+        const cakeName = (card.dataset.name || "").toLowerCase();
 
-        const cakeCategory = card.dataset.category.toLowerCase();
+        const cakeCategory = (card.dataset.category || "").toLowerCase();
 
         const matchesSearch = cakeName.includes(searchValue);
 
@@ -1116,13 +1199,30 @@ resetSearch.addEventListener("click", function() {
 
 
 // =====================================
-// INITIAL DISPLAY
+// INITIAL LOAD FROM BACKEND
 // =====================================
 
-filterCakes();
+document.addEventListener("DOMContentLoaded", async () => {
+    updateCartCount();
+    filterCakes();
+    try {
+        if (window.Bakery && Bakery.Products && typeof Bakery.Products.list === "function") {
+            const products = await Bakery.Products.list();
+            if (Array.isArray(products) && products.length) {
+                const order = ["chocolate", "vanilla", "red-velvet", "fruit"];
+                products.sort((a, b) => {
+                    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+                    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+                });
+                renderProducts(products);
+            }
+        }
+    } catch (error) {
+        console.error("Failed to load catalogue from backend:", error);
+    }
+});
 
 </script>
 
-<script src="js/script.js"></script>
 </body>
 </html>

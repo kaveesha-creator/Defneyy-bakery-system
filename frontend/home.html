@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,9 +8,8 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet"href="css/style.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
-    
 *{box-sizing:border-box}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:#F8F4EC;color:#2C1810}
 .font-serif{font-family:'Playfair Display',serif}
@@ -171,7 +169,7 @@ Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
 <p class="text-gray-500 text-sm mt-3">Discover our most loved handcrafted creations.</p>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
 <div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
 <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover rounded-xl mb-4" alt="Chocolate cake">
@@ -179,7 +177,7 @@ Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
 <h3 class="font-serif text-xl font-bold mt-2">Chocolate Cake</h3>
 <p class="text-xs text-gray-500 mt-2">Rich chocolate ganache and delicious cocoa sponge.</p>
 <div class="font-serif font-bold text-lg mt-5">Rs. 3,500</div>
-<a href="cake-customization-ui.html" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+<a href="cake-customization-ui.html?cake=chocolate" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
 </div>
 
 <div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
@@ -188,7 +186,7 @@ Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
 <h3 class="font-serif text-xl font-bold mt-2">Vanilla Cake</h3>
 <p class="text-xs text-gray-500 mt-2">Soft vanilla sponge with creamy mascarpone layers.</p>
 <div class="font-serif font-bold text-lg mt-5">Rs. 3,000</div>
-<a href="cake-customization-ui.html" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+<a href="cake-customization-ui.html?cake=vanilla" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
 </div>
 
 <div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
@@ -197,7 +195,7 @@ Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
 <h3 class="font-serif text-xl font-bold mt-2">Red Velvet Cake</h3>
 <p class="text-xs text-gray-500 mt-2">Delicious red velvet with smooth cream cheese frosting.</p>
 <div class="font-serif font-bold text-lg mt-5">Rs. 4,000</div>
-<a href="cake-customization-ui.html" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+<a href="cake-customization-ui.html?cake=red-velvet" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
 </div>
 
 <div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
@@ -206,7 +204,7 @@ Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
 <h3 class="font-serif text-xl font-bold mt-2">Fruit Cake</h3>
 <p class="text-xs text-gray-500 mt-2">Fresh fruits with soft sponge and creamy topping.</p>
 <div class="font-serif font-bold text-lg mt-5">Rs. 3,800</div>
-<a href="cake-customization-ui.html" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+<a href="cake-customization-ui.html?cake=fruit" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
 </div>
 
 </div>
@@ -342,7 +340,8 @@ View All Cakes <i class="fa-solid fa-arrow-right ml-2"></i>
 <label class="text-xs font-semibold block mb-2">Phone Number</label>
 <input type="tel" required placeholder="+94 7X XXX XXXX" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-4">
 <label class="text-xs font-semibold block mb-2">Password</label>
-<input type="password" required minlength="6" placeholder="Create a password" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-5">
+<input type="password" required minlength="6" placeholder="Create a password" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-3">
+<p id="signupMessage" class="text-sm mb-3"></p>
 <button type="submit" class="w-full bg-[#9E5A2A] text-white py-3.5 rounded-xl text-sm font-semibold hover:bg-[#854b22]">Create Account <i class="fa-solid fa-user-plus ml-2"></i></button>
 <p class="text-xs text-center text-gray-500 mt-5">Already have an account? <button type="button" onclick="switchTab('login')" class="text-[#A75D2A] font-bold">Login</button></p>
 </form>
@@ -350,7 +349,8 @@ View All Cakes <i class="fa-solid fa-arrow-right ml-2"></i>
 <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
 <h3 class="font-serif text-xl font-bold mb-3">Reset Password</h3>
 <p class="text-xs text-gray-500 mb-5">Enter your email address to request a password reset.</p>
-<input type="email" required placeholder="Enter your email" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-5">
+<input type="email" required placeholder="Enter your email" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-3">
+<p id="forgotMessage" class="text-sm mb-3"></p>
 <button type="submit" class="w-full bg-[#31180F] text-white py-3 rounded-xl text-sm">Submit Request</button>
 <button type="button" onclick="switchTab('login')" class="w-full text-[#A75D2A] text-sm font-semibold mt-4">Back to Login</button>
 </form>
@@ -359,6 +359,7 @@ View All Cakes <i class="fa-solid fa-arrow-right ml-2"></i>
 </div>
 </div>
 
+<script src="js/script.js"></script>
 <script>
 const authModal = document.getElementById('authModal');
 
@@ -409,49 +410,25 @@ async function handleLogin(event) {
 
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
-
     const message = document.getElementById('loginMessage');
 
     message.textContent = 'Logging in...';
     message.style.color = '#A75D2A';
 
     try {
-        const response = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include',
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || 'Invalid email or password.');
-        }
+        const data = await Bakery.Auth.login(email, password);
 
         if (!data.user || !data.user.role) {
             throw new Error('User role was not returned by the server.');
         }
 
-        // ADMIN LOGIN
         if (data.user.role === 'admin') {
             window.location.href = 'admin-dashboard-reference.html';
-        }
-
-        // CUSTOMER LOGIN
-        else if (data.user.role === 'customer') {
+        } else if (data.user.role === 'customer') {
             window.location.href = 'home.html';
-        }
-
-        else {
+        } else {
             throw new Error('Unauthorized account role.');
         }
-
     } catch (error) {
         message.textContent = error.message;
         message.style.color = 'red';
@@ -463,48 +440,36 @@ async function handleSignup(event) {
     event.preventDefault();
 
     const inputs = signupForm.querySelectorAll('input');
-
     const name = inputs[0].value.trim();
     const email = inputs[1].value.trim();
     const phone = inputs[2].value.trim();
     const password = inputs[3].value;
+    const msg = document.getElementById('signupMessage');
+
+    msg.textContent = 'Creating account...';
+    msg.style.color = '#A75D2A';
 
     try {
-        const response = await fetch('/api/auth/register', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include',
-            body: JSON.stringify({
-                name,
-                email,
-                phone,
-                password
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || 'Registration failed.');
-        }
-
-        alert('Account created successfully! Please login.');
-
+        await Bakery.Auth.register({ name, email, phone, password });
+        msg.textContent = 'Account created successfully! Please login.';
+        msg.style.color = '#137333';
         signupForm.reset();
-        switchTab('login');
-
+        setTimeout(() => {
+            msg.textContent = '';
+            switchTab('login');
+        }, 900);
     } catch (error) {
-        alert(error.message);
+        msg.textContent = error.message;
+        msg.style.color = 'red';
     }
 }
 
 // FORGOT PASSWORD
 async function handleForgot(event) {
     event.preventDefault();
-
-    alert('Password reset API needs to be connected with the backend.');
+    const msg = document.getElementById('forgotMessage');
+    msg.textContent = 'Please contact our bakery at info@defneyybakery.com or +94 76 234 5678 to reset your password.';
+    msg.style.color = '#A75D2A';
 }
 
 // CLOSE MODAL
@@ -519,8 +484,36 @@ document.addEventListener('keydown', function(event) {
         closeAuth();
     }
 });
-</script>
 
-<script src="js/script.js"></script>
+// LOAD FEATURED CAKES FROM MONGODB & AUTH STATE
+document.addEventListener('DOMContentLoaded', async () => {
+    Bakery.Auth.initHeader();
+    try {
+        const products = await Bakery.Products.list();
+        const grid = document.getElementById('featuredGrid');
+        if (grid && Array.isArray(products) && products.length) {
+            const order = ['chocolate', 'vanilla', 'red-velvet', 'fruit'];
+            const sorted = [...products].sort((a, b) => {
+                const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            }).slice(0, 4);
+            const esc = Bakery.esc;
+            grid.innerHTML = sorted.map(p => {
+                const m = Bakery.Products.meta(p);
+                return `<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="${esc(m.image)}" class="w-full h-52 object-cover rounded-xl mb-4" alt="${esc(p.name)}">
+<span class="text-xs text-[#A75D2A] font-bold uppercase">${esc(m.badge)}</span>
+<h3 class="font-serif text-xl font-bold mt-2">${esc(p.name)}</h3>
+<p class="text-xs text-gray-500 mt-2">${esc(m.description)}</p>
+<div class="font-serif font-bold text-lg mt-5">${Bakery.Store.money(p.price)}</div>
+<a href="cake-customization-ui.html?cake=${encodeURIComponent(p.id)}" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>`;
+            }).join('');
+        }
+    } catch (e) {
+        console.warn('Could not refresh featured cakes:', e.message);
+    }
+});
+</script>
 </body>
 </html>
