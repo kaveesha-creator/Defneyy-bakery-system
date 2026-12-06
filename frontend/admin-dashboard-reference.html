@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defneyy Bakery | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-[#2D160D] text-white sticky top-0 z-50 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+    <a href="admin-dashboard-reference.html" class="font-serif text-2xl sm:text-3xl font-bold whitespace-nowrap">
+      <i class="fa-solid fa-cake-candles text-[#D68C45] mr-2"></i>Defneyy Bakery <span class="hidden sm:inline text-sm font-sans font-medium text-white/60">Admin</span>
+    </a>
+    <div class="flex items-center gap-3 text-sm">
+      <span id="adminUserBadge" class="hidden sm:inline text-xs text-white/75"></span>
+      <a href="home.html" class="hover:text-[#D68C45]"><i class="fa-solid fa-store mr-1"></i><span class="hidden sm:inline">View Store</span></a>
+      <button id="adminLogoutBtn" type="button" class="hidden hover:text-[#D68C45]"><i class="fa-solid fa-right-from-bracket mr-1"></i><span class="hidden sm:inline">Logout</span></button>
+      <button id="menuToggle" class="lg:hidden w-10 h-10 rounded-lg bg-[#493020]" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="bg-[#6B371B]"><nav class="max-w-7xl mx-auto px-4 h-14 flex items-center gap-3 text-xs sm:text-sm overflow-x-auto lg:hidden" id="topNav"></nav></div>
+</header>
+
+<section id="adminLoginGate" class="flex-1 flex items-center justify-center px-4 py-12">
+  <div class="card w-full max-w-md p-7">
+    <p class="text-xs font-bold tracking-[3px] uppercase text-[#B56727] mb-2"><i class="fa-solid fa-shield-halved mr-2"></i>Protected Area</p>
+    <h1 class="font-serif text-2xl font-bold mb-2">Admin Sign In</h1>
+    <p id="adminGateSubtitle" class="text-xs text-[#6E655F] mb-5">Sign in with your bakery administrator account to manage orders, revenue, and inventory.</p>
+    <form id="adminLoginForm" class="space-y-4">
+      <div>
+        <label for="adminEmail" class="text-xs font-semibold block mb-1.5">Email Address</label>
+        <input id="adminEmail" type="email" required placeholder="admin@defneyybakery.com" class="field">
+      </div>
+      <div>
+        <label for="adminPassword" class="text-xs font-semibold block mb-1.5">Password</label>
+        <input id="adminPassword" type="password" required placeholder="Enter admin password" class="field">
+      </div>
+      <p id="adminLoginMsg" class="text-xs hidden"></p>
+      <button id="adminLoginSubmit" type="submit" class="btn btn-primary w-full py-3">Sign In to Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <button id="adminSwitchLogout" type="button" class="hidden btn btn-outline w-full py-2.5 mt-3">Sign out current account</button>
+  </div>
+</section>
+
+<div id="dashboardShell" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-8 grid lg:grid-cols-[230px_1fr] gap-8 items-start">
+  <aside class="hidden lg:block bg-[#2D160D] rounded-2xl p-3 sticky top-28" id="sideNav"></aside>
+
+  <main class="space-y-8 min-w-0">
+    <section id="overview">
+      <p class="text-xs font-bold tracking-[3px] uppercase text-[#B56727] mb-2"><i class="fa-solid fa-gauge-high mr-2"></i>Bakery Management</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold mb-5">Admin Dashboard</h1>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="cards"></div>
+    </section>
+
+    <section class="card p-6" id="sales">
+      <h2 class="font-serif text-xl font-bold">Sales Overview</h2>
+      <p class="text-xs text-[#6E655F] mt-1 mb-4">Revenue by product, calculated from the same orders shown below.</p>
+      <div id="salesBars" class="space-y-3"></div>
+    </section>
+
+    <section class="card p-6" id="orders">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div><h2 class="font-serif text-xl font-bold">Recent Orders</h2><p class="text-xs text-[#6E655F] mt-1">Orders placed through the customization page.</p></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="orderSearch" class="field !w-48" placeholder="Search ID or customer">
+          <div class="flex bg-[#F4EFE6] p-1 rounded-xl" id="orderTabs"></div>
+        </div>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full text-left text-sm min-w-[720px]">
+        <thead><tr class="bg-[#2D160D] text-white"><th class="p-3 rounded-l-xl">Order</th><th class="p-3">Customer</th><th class="p-3">Cake</th><th class="p-3">Total</th><th class="p-3">Status</th><th class="p-3 rounded-r-xl">Update</th></tr></thead>
+        <tbody id="orderRows" class="divide-y divide-[#F0E6D8]"></tbody>
+      </table></div>
+      <div id="orderEmpty" class="hidden text-center py-10 text-sm text-[#6E655F]">
+        <i class="fa-solid fa-box-open text-3xl text-[#B56727] mb-3 block"></i><span id="orderEmptyMsg">No orders yet.</span>
+      </div>
+    </section>
+
+    <section class="card p-6" id="inventory">
+      <h2 class="font-serif text-xl font-bold">Inventory &amp; Products</h2>
+      <p class="text-xs text-[#6E655F] mt-1 mb-4">Live products and stock levels from MongoDB. Edit a stock value to update inventory and alerts.</p>
+      <div id="inventoryMsg" class="hidden mb-3 text-xs font-semibold"></div>
+      <div id="lowAlert" class="hidden mb-4 p-3 rounded-xl bg-[#FDF2F2] border border-[#FCA5A5] text-xs text-[#B91C1C]"></div>
+      <div class="overflow-x-auto"><table class="w-full text-left text-sm min-w-[560px]">
+        <thead><tr class="bg-[#2D160D] text-white"><th class="p-3 rounded-l-xl">Product</th><th class="p-3">Price</th><th class="p-3">Category</th><th class="p-3">Stock (units)</th><th class="p-3 rounded-r-xl">Status</th></tr></thead>
+        <tbody id="prodRows" class="divide-y divide-[#F0E6D8]"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card p-6" id="forecast">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#F0E6D8]">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#FDF3E7] text-[#A75D2A] flex items-center justify-center text-lg"><i class="fa-solid fa-bolt"></i></div>
+          <div><h2 class="font-serif text-xl font-bold">AI Demand Forecast</h2><p class="text-xs text-[#6E655F] mt-1">Cakes only (as the AI service supports); powered by the Python Random Forest service.</p></div>
+        </div>
+        <span id="aiBadge" class="badge b-na"><i class="fa-solid fa-plug-circle-xmark"></i> Not connected</span>
+      </div>
+      <div id="aiNotice" class="p-4 rounded-xl bg-[#F7F1E7] border border-[#E9DFC8] text-xs text-[#634827] mb-5"></div>
+      <div class="flex flex-wrap items-end gap-3 mb-5">
+        <div><label class="text-[11px] font-bold text-[#6E655F] uppercase block mb-1">AI service URL</label><input id="aiUrl" class="field !w-64"></div>
+        <button id="aiConnect" class="btn btn-primary"><i class="fa-solid fa-plug"></i> Connect &amp; load forecast</button>
+        <button id="aiOff" class="btn btn-outline">Disconnect</button>
+      </div>
+      <h3 class="font-serif font-bold mb-2">Predicted demand (next 7 days)</h3>
+      <div class="overflow-x-auto mb-6"><table class="w-full text-left text-sm min-w-[520px]">
+        <thead><tr class="bg-[#2D160D] text-white"><th class="p-3 rounded-l-xl">Product</th><th class="p-3">Day 1</th><th class="p-3">Day 7</th><th class="p-3 rounded-r-xl">7-day total</th></tr></thead>
+        <tbody id="fcRows" class="divide-y divide-[#F0E6D8]"></tbody>
+      </table></div>
+      <h3 class="font-serif font-bold mb-2">Stock recommendations <span class="text-xs font-sans font-normal text-[#6E655F]">(Low / Sufficient / Excess, per the AI README rules)</span></h3>
+      <div id="recs" class="grid sm:grid-cols-2 gap-3"></div>
+      <p class="text-[11px] text-[#7A6E65] mt-4">Forecasts are estimates, not guaranteed sales. The model has no knowledge of holidays, promotions or weather.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="bg-[#2D160D] text-white py-6 text-center text-xs text-white/50">© 2026 Defneyy Bakery. All Rights Reserved.</footer>
+
+<script src="js/script.js"></script>
+<script>
+(() => {
+  const { Store, Auth, Orders, Products, Admin, AI, esc } = Bakery;
+  const $ = id => document.getElementById(id);
+  const badgeOf = { 'Pending':'b-pending','Confirmed':'b-confirmed','In Preparation':'b-prep','Ready':'b-ready','Delivered':'b-delivered' };
+  const stCls = { 'Low Stock':'b-low','Sufficient Stock':'b-ok','Excess Stock':'b-excess' };
+  let filter = 'All';
+  let state = { stats: null, orders: [], products: [], ai: { status: {}, fc: {} } };
+
+  // NAVIGATION (every link is an in-page section)
+  const links = [['overview','fa-gauge-high','Overview'],['sales','fa-chart-simple','Sales'],['orders','fa-box','Orders'],['inventory','fa-warehouse','Inventory & Products'],['forecast','fa-bolt','AI Demand Forecast']];
+  $('sideNav').innerHTML = links.map(l => `<a href="#${l[0]}" class="side-link" data-s="${l[0]}"><i class="fa-solid ${l[1]} w-5"></i>${l[2]}</a>`).join('');
+  $('topNav').innerHTML = links.map(l => `<a href="#${l[0]}" class="side-link !py-2 text-white/80" data-s="${l[0]}">${l[2]}</a>`).join('');
+  $('menuToggle').onclick = () => $('topNav').parentElement.classList.toggle('hidden');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('[data-s]').forEach(a => a.classList.toggle('active', a.dataset.s === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach(l => io.observe($(l[0])));
+
+  const isLow = p => state.ai.status[p.name] ? state.ai.status[p.name].status === 'Low Stock' : p.stock < Store.lowStockLimit;
+
+  function render() {
+    const prods = state.products;
+    const orders = state.orders;
+    const stats = state.stats || {
+      totalOrders: orders.length,
+      pendingOrders: orders.filter(o => o.status === 'Pending').length,
+      inPreparation: orders.filter(o => o.status === 'In Preparation').length,
+      delivered: orders.filter(o => o.status === 'Delivered').length,
+      revenue: orders.reduce((s, o) => s + (o.totals?.total || 0), 0),
+      todaySales: 0,
+      products: prods.length,
+      revenueByProduct: []
+    };
+    const low = prods.filter(isLow);
+
+    const cards = [
+      ['Total Orders', stats.totalOrders, 'fa-receipt'],
+      ['Pending Orders', stats.pendingOrders, 'fa-clock'],
+      ['Revenue', Store.money(stats.revenue), 'fa-coins'],
+      ["Today's Sales", Store.money(stats.todaySales), 'fa-chart-line'],
+      ['Products', stats.products ?? prods.length, 'fa-cake-candles'],
+      ['Low-Stock Alerts', low.length, 'fa-triangle-exclamation'],
+      ['In Preparation', stats.inPreparation, 'fa-kitchen-set'],
+      ['Delivered', stats.delivered, 'fa-house']
+    ];
+    $('cards').innerHTML = cards.map(c => `<div class="card p-5 flex items-start justify-between gap-2"><div><p class="text-[11px] font-bold tracking-wider uppercase text-[#6E655F]">${c[0]}</p><p class="font-serif text-2xl font-bold mt-1">${c[1]}</p></div><div class="w-10 h-10 rounded-xl bg-[#FDF3E7] text-[#A75D2A] flex items-center justify-center shrink-0"><i class="fa-solid ${c[2]}"></i></div></div>`).join('');
+
+    const by = {};
+    (stats.revenueByProduct || []).forEach(r => { by[r._id] = r.revenue; });
+    const max = Math.max(1, ...Object.values(by));
+    $('salesBars').innerHTML = prods.map(p => {
+      const v = by[p.name] || 0;
+      return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(p.name)}</span><span>${Store.money(v)}</span></div><div class="h-2.5 rounded-full bg-[#EAE1D3]"><div class="h-full rounded-full bg-[#A75D2A]" style="width:${v / max * 100}%"></div></div></div>`;
+    }).join('');
+
+    $('orderTabs').innerHTML = ['All', ...Store.STATUSES].map(t => `<button class="tab ${t === filter ? 'active' : ''}" data-t="${t}">${t}</button>`).join('');
+    $('orderRows').innerHTML = orders.map(o => {
+      const items = Array.isArray(o.items) ? o.items : [];
+      const first = items[0] || { productName: 'Cake', size: '-', quantity: 1 };
+      const cakeLabel = first.productName + ' · ' + first.size + (first.quantity > 1 ? ' × ' + first.quantity : '') + (items.length > 1 ? ` (+${items.length - 1})` : '');
+      return `<tr class="hover:bg-[#FAF6ED]">
+        <td class="p-3 font-bold text-[#A75D2A]"><a href="order-tracking-reference.html?id=${encodeURIComponent(o.orderId)}">${esc(o.orderId)}</a></td>
+        <td class="p-3">${esc(o.customer?.name || '-')}</td>
+        <td class="p-3 text-[#6E655F]">${esc(cakeLabel)}</td>
+        <td class="p-3">${Store.money(o.totals?.total || 0)}</td>
+        <td class="p-3"><span class="badge ${badgeOf[o.status] || 'b-na'}">${esc(o.status)}</span></td>
+        <td class="p-3"><select class="field !py-1.5 !w-36" data-o="${esc(o.orderId)}">${Store.STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      </tr>`;
+    }).join('');
+    $('orderEmpty').classList.toggle('hidden', orders.length > 0);
+    $('orderEmptyMsg').textContent = (filter !== 'All' || $('orderSearch').value.trim()) ? 'No orders match your filter.' : 'No orders yet. Orders placed by customers will appear here.';
+
+    $('prodRows').innerHTML = prods.map(p => {
+      const a = state.ai.status[p.name];
+      const lbl = a ? a.status : (isLow(p) ? 'Low Stock' : 'OK');
+      const cls = a ? stCls[a.status] : (isLow(p) ? 'b-low' : 'b-ok');
+      return `<tr><td class="p-3 font-semibold">${esc(p.name)}</td><td class="p-3">${Store.money(p.price)}</td><td class="p-3 capitalize">${esc(p.category)}</td><td class="p-3"><input type="number" min="0" max="100000" value="${p.stock}" data-p="${esc(p.id)}" class="field !w-24 !py-1.5"></td><td class="p-3"><span class="badge ${cls}">${esc(lbl)}</span>${a ? '' : '<span class="text-[10px] text-[#7A6E65] ml-1">(stock rule)</span>'}</td></tr>`;
+    }).join('');
+    $('lowAlert').classList.toggle('hidden', !low.length);
+    $('lowAlert').innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Low stock: <b>${low.map(p => esc(p.name)).join(', ')}</b>`;
+
+    $('fcRows').innerHTML = prods.map(p => {
+      const f = state.ai.fc[p.name];
+      const v = f ? [f[0].predicted_demand, f[f.length - 1].predicted_demand, f.reduce((s, x) => s + x.predicted_demand, 0)] : ['—', '—', '—'];
+      return `<tr><td class="p-3 font-semibold">${esc(p.name)}</td><td class="p-3">${v[0]}</td><td class="p-3">${v[1]}</td><td class="p-3 font-bold">${v[2]}</td></tr>`;
+    }).join('');
+    $('recs').innerHTML = prods.map(p => {
+      const a = state.ai.status[p.name];
+      return `<div class="rounded-xl border border-[#EAE1D3] bg-[#FAF6ED] p-4 flex justify-between gap-3"><div><p class="font-semibold text-sm">${esc(p.name)}</p><p class="text-xs text-[#6E655F] mt-1">${a ? `Stock ${a.current_stock} vs predicted demand ${a.predicted_demand} (${esc(a.forecast_date)})` : 'Awaiting AI service'}</p></div><span class="badge ${a ? stCls[a.status] : 'b-na'} self-start whitespace-nowrap">${a ? esc(a.status) : 'Placeholder'}</span></div>`;
+    }).join('');
+    aiUi();
+  }
+
+  function aiUi(msg) {
+    const live = Object.keys(state.ai.status).length > 0;
+    $('aiUrl').value = '/api/ai (Backend Proxy)';
+    $('aiUrl').readOnly = true;
+    $('aiBadge').className = 'badge ' + (live ? 'b-ok' : 'b-na');
+    $('aiBadge').innerHTML = live ? '<i class="fa-solid fa-plug-circle-check"></i> Connected' : '<i class="fa-solid fa-plug-circle-xmark"></i> Not connected';
+    $('aiNotice').innerHTML = msg || (live
+      ? 'Showing live results from the backend AI proxy (<code>GET /api/ai/forecast</code>, <code>POST /api/ai/stock-analysis</code>).'
+      : '<b>Placeholder.</b> Press Connect to query the Python AI service through the protected backend routes (<code>/api/ai/*</code>).');
+  }
+
+  async function loadDashboard() {
+    const q = $('orderSearch').value.trim();
+    const [stats, orders, products] = await Promise.all([
+      Admin.stats(),
+      Orders.list({ status: filter, q }),
+      Products.list()
+    ]);
+    state.stats = stats;
+    state.orders = orders;
+    state.products = products;
+    render();
+  }
+
+  async function connectAI() {
+    $('aiConnect').disabled = true;
+    aiUi('Contacting AI service via backend…');
+    try {
+      const prods = state.products;
+      const sa = await AI.stockAnalysis(prods.map(p => ({ product_name: p.name, current_stock: p.stock })));
+      state.ai.status = {};
+      (sa.items || []).forEach(i => {
+        state.ai.status[i.product_name] = Object.assign({ forecast_date: sa.forecast_date }, i);
+      });
+      state.ai.fc = {};
+      for (const p of prods) {
+        try { state.ai.fc[p.name] = (await AI.forecast(p.name, 7)).forecast; } catch {}
+      }
+      render();
+    } catch (e) {
+      state.ai = { status: {}, fc: {} };
+      render();
+      aiUi('<span class="text-[#B91C1C]">Could not reach AI service: ' + esc(e.message) + '</span>');
+    }
+    $('aiConnect').disabled = false;
+  }
+
+  // AUTH GATE
+  function showLoginGate(msg, showSwitchLogout = false) {
+    $('dashboardShell').classList.add('hidden');
+    $('adminLoginGate').classList.remove('hidden');
+    $('adminLogoutBtn').classList.add('hidden');
+    $('adminUserBadge').classList.add('hidden');
+    if (msg) {
+      $('adminLoginMsg').textContent = msg;
+      $('adminLoginMsg').className = 'text-xs text-[#B91C1C]';
+    } else {
+      $('adminLoginMsg').className = 'text-xs hidden';
+    }
+    $('adminSwitchLogout').classList.toggle('hidden', !showSwitchLogout);
+  }
+
+  async function unlockDashboard(user) {
+    $('adminLoginGate').classList.add('hidden');
+    $('dashboardShell').classList.remove('hidden');
+    $('adminLogoutBtn').classList.remove('hidden');
+    $('adminUserBadge').textContent = user.name + ' (' + user.email + ')';
+    $('adminUserBadge').classList.remove('hidden');
+    await loadDashboard();
+  }
+
+  async function checkAdminSession() {
+    const user = await Auth.me();
+    if (!user) {
+      showLoginGate('');
+      return;
+    }
+    if (user.role !== 'admin') {
+      showLoginGate('Signed in as ' + user.email + ' (' + user.role + '). Admin access is required.', true);
+      return;
+    }
+    await unlockDashboard(user);
+  }
+
+  $('adminLoginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('adminEmail').value.trim();
+    const password = $('adminPassword').value;
+    const msg = $('adminLoginMsg');
+    msg.textContent = 'Signing in...';
+    msg.className = 'text-xs text-[#A75D2A]';
+    $('adminLoginSubmit').disabled = true;
+    try {
+      const data = await Auth.login(email, password);
+      if (data.user?.role !== 'admin') {
+        await Auth.logout().catch(() => {});
+        throw new Error('This account does not have admin privileges.');
+      }
+      $('adminPassword').value = '';
+      await unlockDashboard(data.user);
+    } catch (err) {
+      msg.textContent = err.message || 'Login failed.';
+      msg.className = 'text-xs text-[#B91C1C]';
+    } finally {
+      $('adminLoginSubmit').disabled = false;
+    }
+  });
+
+  async function handleLogout() {
+    await Auth.logout().catch(() => {});
+    state = { stats: null, orders: [], products: [], ai: { status: {}, fc: {} } };
+    showLoginGate('');
+  }
+  $('adminLogoutBtn').onclick = handleLogout;
+  $('adminSwitchLogout').onclick = handleLogout;
+
+  // DASHBOARD EVENTS
+  $('orderTabs').onclick = async e => {
+    const t = e.target.dataset.t;
+    if (!t) return;
+    filter = t;
+    state.orders = await Orders.list({ status: filter, q: $('orderSearch').value.trim() });
+    render();
+  };
+
+  let searchTimer = null;
+  $('orderSearch').oninput = () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(async () => {
+      state.orders = await Orders.list({ status: filter, q: $('orderSearch').value.trim() });
+      render();
+    }, 200);
+  };
+
+  $('orderRows').onchange = async e => {
+    const orderId = e.target.dataset.o;
+    if (!orderId) return;
+    const select = e.target;
+    select.disabled = true;
+    try {
+      await Orders.updateStatus(orderId, select.value);
+      await loadDashboard();
+    } catch (err) {
+      alert(err.message || 'Failed to update status.');
+      await loadDashboard();
+    } finally {
+      select.disabled = false;
+    }
+  };
+
+  $('prodRows').onchange = async e => {
+    const slug = e.target.dataset.p;
+    if (!slug) return;
+    const v = Math.max(0, Math.min(100000, Math.floor(Number(e.target.value) || 0)));
+    e.target.value = v;
+    const msg = $('inventoryMsg');
+    try {
+      await Products.updateStock(slug, v);
+      state.ai = { status: {}, fc: {} };
+      await loadDashboard();
+      msg.textContent = 'Stock updated in MongoDB.';
+      msg.className = 'mb-3 text-xs font-semibold text-[#137333]';
+      setTimeout(() => { msg.className = 'hidden mb-3 text-xs font-semibold'; }, 2500);
+    } catch (err) {
+      msg.textContent = err.message || 'Failed to update stock.';
+      msg.className = 'mb-3 text-xs font-semibold text-[#B91C1C]';
+    }
+  };
+
+  $('aiConnect').onclick = connectAI;
+  $('aiOff').onclick = () => { state.ai = { status: {}, fc: {} }; render(); };
+
+  document.addEventListener('DOMContentLoaded', checkAdminSession);
+})();
+</script>
+</body>
+</html>

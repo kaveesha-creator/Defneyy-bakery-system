@@ -1,24 +1,12 @@
 
-const mongoose = require("mongoose");
-const dns = require("dns");
+const mongoose = require('mongoose');
 
-// Use reliable public DNS servers
-dns.setServers(["1.1.1.1", "8.8.8.8"]);
-
-const connectDB = async () => {
+module.exports = async function connectDB() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
-
-        console.log("MongoDB Connected Successfully!");
-
+        console.log('MongoDB connected successfully');
     } catch (error) {
-        console.error(
-            "MongoDB Connection Failed:",
-            error.message
-        );
-
+        console.error('MongoDB connection failed:', error.message);
         process.exit(1);
     }
 };
-
-module.exports = connectDB;

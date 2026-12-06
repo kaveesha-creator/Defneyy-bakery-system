@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defneyy Bakery | Home</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F8F4EC;color:#2C1810}
+.font-serif{font-family:'Playfair Display',serif}
+html{scroll-behavior:smooth}
+.active-nav{background:#3D1E10;color:white!important;border-radius:10px}
+.hero-section{
+background:linear-gradient(90deg,rgba(35,18,10,.92),rgba(35,18,10,.4)),
+url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85');
+background-size:cover;background-position:center
+}
+.cake-card{transition:.3s}
+.cake-card:hover{transform:translateY(-7px);box-shadow:0 12px 25px #2c18101c}
+.icon-box{width:55px;height:55px;display:flex;align-items:center;justify-content:center;background:#FDF3E7;color:#A75D2A;border-radius:15px;font-size:22px}
+.modal{display:none;position:fixed;inset:0;background:#140a05b8;z-index:1000;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-content{animation:popup .25s ease}
+@keyframes popup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.auth-tab.active{background:#3D1E10;color:white}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#A75D2A;box-shadow:0 0 0 2px #A75D2A20}
+.social-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#492718;color:#E5A45E;transition:.3s}
+.social-icon:hover{background:#A75D2A;color:white;transform:translateY(-3px)}
+@media(max-width:640px){.hero-section{min-height:520px}}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="bg-[#2D160D] text-white sticky top-0 z-50 shadow-lg">
+<div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+
+<a href="home.html" class="font-serif text-2xl sm:text-3xl font-bold">
+<i class="fa-solid fa-cake-candles text-[#D68C45] mr-2"></i>Defneyy Bakery
+</a>
+
+<div class="flex items-center gap-3 sm:gap-5 text-sm">
+<button onclick="openAuth('login')" class="hover:text-[#D68C45]">
+<i class="fa-solid fa-right-to-bracket mr-1"></i><span class="hidden sm:inline">Login</span>
+</button>
+
+<button onclick="openAuth('signup')" class="hidden sm:block bg-[#9E5A2A] px-4 py-2.5 rounded-xl hover:bg-[#854b22]">
+<i class="fa-solid fa-user-plus mr-1"></i>Sign Up
+</button>
+
+<a href="cake-customization-ui.html#order-summary" class="bg-[#9E5A2A] px-3 py-2.5 rounded-xl hover:bg-[#854b22]">
+<i class="fa-solid fa-bag-shopping mr-1"></i>My Cart (<span id="cartCount">0</span>)
+</a>
+
+<button onclick="openAuth('login')" class="w-10 h-10 rounded-full bg-[#493020]">
+<i class="fa-solid fa-user"></i>
+</button>
+</div>
+</div>
+
+<div class="bg-[#6B371B]">
+<nav class="max-w-7xl mx-auto px-4 h-14 flex items-center gap-3 sm:gap-5 text-xs sm:text-sm overflow-x-auto">
+
+<a href="home.html" class="active-nav px-4 py-2.5 whitespace-nowrap"><i class="fa-solid fa-house mr-2"></i>Home</a>
+<a href="cake-catalogue-reference.html" class="px-4 py-2.5 rounded-lg hover:bg-[#3D1E10] whitespace-nowrap"><i class="fa-solid fa-cake-candles mr-2"></i>Catalogue</a>
+<a href="order-tracking-reference.html" class="px-4 py-2.5 rounded-lg hover:bg-[#3D1E10] whitespace-nowrap"><i class="fa-solid fa-box mr-2"></i>My Orders</a>
+<a href="#about" class="px-4 py-2.5 rounded-lg hover:bg-[#3D1E10] whitespace-nowrap"><i class="fa-solid fa-heart mr-2"></i>About</a>
+<a href="#contact" class="px-4 py-2.5 rounded-lg hover:bg-[#3D1E10] whitespace-nowrap"><i class="fa-solid fa-phone mr-2"></i>Contact</a>
+
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section min-h-[560px] flex items-center">
+<div class="max-w-7xl mx-auto px-6 w-full py-20">
+<div class="max-w-2xl text-white">
+
+<p class="text-[#E5A45E] font-bold tracking-[3px] uppercase text-sm mb-5">
+<i class="fa-solid fa-star mr-2"></i>Welcome to Defneyy Bakery
+</p>
+
+<h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+Every Celebration Deserves a <span class="text-[#E5A45E]">Beautiful Cake.</span>
+</h1>
+
+<p class="text-white/80 leading-7 mb-8">
+Discover handcrafted cakes made with love, premium ingredients and unforgettable flavours. Make every special moment sweeter with Defneyy Bakery.
+</p>
+
+<div class="flex flex-wrap gap-4">
+<a href="cake-catalogue-reference.html" class="bg-[#A75D2A] px-7 py-4 rounded-xl font-bold hover:bg-[#854b22]">
+Explore Cakes <i class="fa-solid fa-arrow-right ml-2"></i>
+</a>
+
+<button onclick="openAuth('signup')" class="border border-white px-7 py-4 rounded-xl font-bold hover:bg-white hover:text-[#2C1810]">
+<i class="fa-solid fa-user-plus mr-2"></i>Create Account
+</button>
+</div>
+
+<div class="flex gap-7 mt-10 text-sm text-white/80">
+<div><i class="fa-solid fa-cake-candles text-[#E5A45E] mr-2"></i>Fresh Cakes</div>
+<div><i class="fa-solid fa-heart text-[#E5A45E] mr-2"></i>Made With Love</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="max-w-7xl mx-auto px-4 py-14">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+<div class="bg-white rounded-2xl border border-[#EAE1D3] p-6 flex items-center gap-4">
+<div class="icon-box"><i class="fa-solid fa-cake-candles"></i></div>
+<div><h3 class="font-bold">Freshly Baked</h3><p class="text-xs text-gray-500 mt-1">Made fresh for you</p></div>
+</div>
+
+<div class="bg-white rounded-2xl border border-[#EAE1D3] p-6 flex items-center gap-4">
+<div class="icon-box"><i class="fa-solid fa-heart"></i></div>
+<div><h3 class="font-bold">Made With Love</h3><p class="text-xs text-gray-500 mt-1">Crafted with care</p></div>
+</div>
+
+<div class="bg-white rounded-2xl border border-[#EAE1D3] p-6 flex items-center gap-4">
+<div class="icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+<div><h3 class="font-bold">Safe Delivery</h3><p class="text-xs text-gray-500 mt-1">Delivered with care</p></div>
+</div>
+
+<div class="bg-white rounded-2xl border border-[#EAE1D3] p-6 flex items-center gap-4">
+<div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+<div><h3 class="font-bold">Custom Cakes</h3><p class="text-xs text-gray-500 mt-1">Your design, your choice</p></div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-7xl mx-auto px-4 py-12">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+
+<div class="h-[400px] rounded-3xl overflow-hidden">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200" class="w-full h-full object-cover" alt="Bakery">
+</div>
+
+<div>
+<p class="text-[#B56727] text-xs font-bold tracking-[3px] uppercase mb-3">About Defneyy</p>
+<h2 class="font-serif text-4xl font-bold mb-5">A Little Sweetness Makes Life Special.</h2>
+<p class="text-[#6E655F] text-sm leading-7 mb-5">At Defneyy Bakery, we believe every celebration deserves something special. Our cakes are carefully handcrafted using quality ingredients to bring happiness to every occasion.</p>
+<p class="text-[#6E655F] text-sm leading-7 mb-7">From classic flavours to personalized celebration cakes, discover something wonderful for every moment.</p>
+<a href="cake-catalogue-reference.html" class="inline-block bg-[#31180F] text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-[#4A2511]">
+Discover Our Collection <i class="fa-solid fa-arrow-right ml-2"></i>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- FEATURED CAKES -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+<div class="text-center mb-12">
+<p class="text-xs font-bold tracking-[3px] text-[#B56727] uppercase mb-2">Our Special Collection</p>
+<h2 class="font-serif text-4xl font-bold">Featured Cakes</h2>
+<p class="text-gray-500 text-sm mt-3">Discover our most loved handcrafted creations.</p>
+</div>
+
+<div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover rounded-xl mb-4" alt="Chocolate cake">
+<span class="text-xs text-[#A75D2A] font-bold">BEST SELLER</span>
+<h3 class="font-serif text-xl font-bold mt-2">Chocolate Cake</h3>
+<p class="text-xs text-gray-500 mt-2">Rich chocolate ganache and delicious cocoa sponge.</p>
+<div class="font-serif font-bold text-lg mt-5">Rs. 3,500</div>
+<a href="cake-customization-ui.html?cake=chocolate" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>
+
+<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="https://images.pexels.com/photos/1721934/pexels-photo-1721934.jpeg" class="w-full h-52 object-cover rounded-xl mb-4" alt="Vanilla cake">
+<span class="text-xs text-[#A75D2A] font-bold">SIGNATURE</span>
+<h3 class="font-serif text-xl font-bold mt-2">Vanilla Cake</h3>
+<p class="text-xs text-gray-500 mt-2">Soft vanilla sponge with creamy mascarpone layers.</p>
+<div class="font-serif font-bold text-lg mt-5">Rs. 3,000</div>
+<a href="cake-customization-ui.html?cake=vanilla" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>
+
+<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover rounded-xl mb-4" alt="Red velvet cake">
+<span class="text-xs text-[#A75D2A] font-bold">CLASSIC</span>
+<h3 class="font-serif text-xl font-bold mt-2">Red Velvet Cake</h3>
+<p class="text-xs text-gray-500 mt-2">Delicious red velvet with smooth cream cheese frosting.</p>
+<div class="font-serif font-bold text-lg mt-5">Rs. 4,000</div>
+<a href="cake-customization-ui.html?cake=red-velvet" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>
+
+<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover rounded-xl mb-4" alt="Fruit cake">
+<span class="text-xs text-[#A75D2A] font-bold">FRESH SEASONAL</span>
+<h3 class="font-serif text-xl font-bold mt-2">Fruit Cake</h3>
+<p class="text-xs text-gray-500 mt-2">Fresh fruits with soft sponge and creamy topping.</p>
+<div class="font-serif font-bold text-lg mt-5">Rs. 3,800</div>
+<a href="cake-customization-ui.html?cake=fruit" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>
+
+</div>
+
+<div class="text-center mt-10">
+<a href="cake-catalogue-reference.html" class="inline-block border border-[#8C5A23] text-[#8C5A23] px-8 py-3 rounded-xl text-sm font-semibold hover:bg-[#8C5A23] hover:text-white">
+View All Cakes <i class="fa-solid fa-arrow-right ml-2"></i>
+</a>
+</div>
+</section>
+
+<!-- CUSTOM CAKE BANNER -->
+<section class="max-w-7xl mx-auto px-4 pb-16">
+<div class="bg-[#2D160D] rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-xl">
+<p class="text-[#D68C45] text-xs tracking-[3px] font-bold uppercase mb-3">Make it Personal</p>
+<h2 class="font-serif text-3xl sm:text-4xl text-white font-bold mb-4">Create Your Dream Cake</h2>
+<p class="text-white/70 text-sm leading-7 mb-6">Choose your favourite flavour, size, design and personal message. Create a cake that is uniquely yours.</p>
+<a href="cake-catalogue-reference.html" class="inline-block bg-[#A75D2A] text-white px-7 py-3 rounded-xl text-sm font-semibold hover:bg-[#854b22]">Start Customizing <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>
+<div class="text-[#D68C45] text-8xl sm:text-9xl"><i class="fa-solid fa-cake-candles"></i></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-[#F1E8DA] py-16">
+<div class="max-w-7xl mx-auto px-4">
+<div class="text-center mb-10">
+<p class="text-xs tracking-[3px] font-bold text-[#A75D2A] uppercase mb-2">Get In Touch</p>
+<h2 class="font-serif text-4xl font-bold">Contact Us</h2>
+<p class="text-sm text-gray-500 mt-3">We would love to hear from you.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-7 rounded-2xl text-center">
+<div class="icon-box mx-auto mb-4"><i class="fa-solid fa-phone"></i></div>
+<h3 class="font-bold mb-2">Phone</h3>
+<p class="text-sm text-gray-500">+94 76 234 5678</p>
+</div>
+
+<div class="bg-white p-7 rounded-2xl text-center">
+<div class="icon-box mx-auto mb-4"><i class="fa-solid fa-envelope"></i></div>
+<h3 class="font-bold mb-2">Email</h3>
+<p class="text-sm text-gray-500">info@defneyybakery.com</p>
+</div>
+
+<div class="bg-white p-7 rounded-2xl text-center">
+<div class="icon-box mx-auto mb-4"><i class="fa-solid fa-location-dot"></i></div>
+<h3 class="font-bold mb-2">Location</h3>
+<p class="text-sm text-gray-500">Kandy, Sri Lanka</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#2D160D] text-white py-10">
+<div class="max-w-7xl mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+<div>
+<h3 class="font-serif text-2xl font-bold mb-3"><i class="fa-solid fa-cake-candles text-[#D68C45] mr-2"></i>Defneyy Bakery</h3>
+<p class="text-white/60 text-sm leading-6">Freshly baked with love. Making your special moments sweeter.</p>
+</div>
+
+<div>
+<h3 class="font-bold mb-4">Quick Links</h3>
+<div class="flex flex-col gap-3 text-sm text-white/70">
+<a href="home.html" class="hover:text-[#D68C45]"><i class="fa-solid fa-house mr-2"></i>Home</a>
+<a href="cake-catalogue-reference.html" class="hover:text-[#D68C45]"><i class="fa-solid fa-cake-candles mr-2"></i>Catalogue</a>
+<a href="order-tracking-reference.html" class="hover:text-[#D68C45]"><i class="fa-solid fa-box mr-2"></i>My Orders</a>
+<a href="#contact" class="hover:text-[#D68C45]"><i class="fa-solid fa-phone mr-2"></i>Contact</a>
+</div>
+</div>
+
+<div>
+<h3 class="font-bold mb-4">Follow Us</h3>
+<div class="flex gap-3 text-xl">
+<a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+</div>
+
+</div>
+<div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/50">
+© 2026 Defneyy Bakery. All Rights Reserved.
+</div>
+</div>
+</footer>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div id="authModal" class="modal">
+<div class="modal-content bg-white w-full max-w-md rounded-2xl overflow-y-auto max-h-[90vh] shadow-2xl">
+
+<div class="bg-[#2D160D] text-white p-6 relative">
+<button onclick="closeAuth()" class="absolute right-5 top-5 text-white/70 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+<h2 class="font-serif text-2xl font-bold">Defneyy Bakery</h2>
+<p class="text-white/60 text-xs mt-2">Welcome! Access your bakery account.</p>
+</div>
+
+<div class="flex bg-[#F5EEE4] p-2 gap-2">
+<button id="loginTab" onclick="switchTab('login')" class="auth-tab active flex-1 py-3 rounded-xl text-sm font-semibold">Login</button>
+<button id="signupTab" onclick="switchTab('signup')" class="auth-tab flex-1 py-3 rounded-xl text-sm font-semibold">Sign Up</button>
+</div>
+
+<div class="p-6">
+
+<form id="loginForm" onsubmit="handleLogin(event)">
+<h3 class="font-serif text-xl font-bold mb-5">Welcome Back!</h3>
+
+<label class="text-xs font-semibold block mb-2">Email Address</label>
+<input type="email" id="loginEmail" name="email" required placeholder="Enter your email" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-4">
+
+<label class="text-xs font-semibold block mb-2">Password</label>
+<input type="password" id="loginPassword" name="password" required placeholder="Enter your password" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-3">
+
+<p id="loginMessage" class="text-sm mb-3"></p>
+
+<div class="text-right mb-5">
+<button type="button" onclick="showForgotPassword()" class="text-xs text-[#A75D2A] font-semibold">Forgot Password?</button>
+</div>
+<button type="submit" class="w-full bg-[#31180F] text-white py-3.5 rounded-xl text-sm font-semibold hover:bg-[#4A2511]">Login to Account <i class="fa-solid fa-arrow-right ml-2"></i></button>
+<p class="text-xs text-center text-gray-500 mt-5">Don't have an account? <button type="button" onclick="switchTab('signup')" class="text-[#A75D2A] font-bold">Sign Up</button></p>
+</form>
+
+<form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+<h3 class="font-serif text-xl font-bold mb-5">Create Your Account</h3>
+<label class="text-xs font-semibold block mb-2">Full Name</label>
+<input type="text" required placeholder="Enter your full name" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-4">
+<label class="text-xs font-semibold block mb-2">Email Address</label>
+<input type="email" required placeholder="Enter your email" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-4">
+<label class="text-xs font-semibold block mb-2">Phone Number</label>
+<input type="tel" required placeholder="+94 7X XXX XXXX" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-4">
+<label class="text-xs font-semibold block mb-2">Password</label>
+<input type="password" required minlength="6" placeholder="Create a password" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-3">
+<p id="signupMessage" class="text-sm mb-3"></p>
+<button type="submit" class="w-full bg-[#9E5A2A] text-white py-3.5 rounded-xl text-sm font-semibold hover:bg-[#854b22]">Create Account <i class="fa-solid fa-user-plus ml-2"></i></button>
+<p class="text-xs text-center text-gray-500 mt-5">Already have an account? <button type="button" onclick="switchTab('login')" class="text-[#A75D2A] font-bold">Login</button></p>
+</form>
+
+<form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+<h3 class="font-serif text-xl font-bold mb-3">Reset Password</h3>
+<p class="text-xs text-gray-500 mb-5">Enter your email address to request a password reset.</p>
+<input type="email" required placeholder="Enter your email" class="w-full border border-[#E5DAD0] bg-[#FAF5EE] rounded-xl px-4 py-3 text-sm mb-3">
+<p id="forgotMessage" class="text-sm mb-3"></p>
+<button type="submit" class="w-full bg-[#31180F] text-white py-3 rounded-xl text-sm">Submit Request</button>
+<button type="button" onclick="switchTab('login')" class="w-full text-[#A75D2A] text-sm font-semibold mt-4">Back to Login</button>
+</form>
+
+</div>
+</div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+const authModal = document.getElementById('authModal');
+
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const forgotForm = document.getElementById('forgotForm');
+
+function openAuth(type = 'login') {
+    authModal.classList.add('show');
+    switchTab(type);
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAuth() {
+    authModal.classList.remove('show');
+    document.body.style.overflow = 'auto';
+}
+
+function switchTab(type) {
+    loginForm.classList.add('hidden');
+    signupForm.classList.add('hidden');
+    forgotForm.classList.add('hidden');
+
+    document.getElementById('loginTab').classList.remove('active');
+    document.getElementById('signupTab').classList.remove('active');
+
+    if (type === 'login') {
+        loginForm.classList.remove('hidden');
+        document.getElementById('loginTab').classList.add('active');
+    } else if (type === 'signup') {
+        signupForm.classList.remove('hidden');
+        document.getElementById('signupTab').classList.add('active');
+    }
+}
+
+function showForgotPassword() {
+    loginForm.classList.add('hidden');
+    signupForm.classList.add('hidden');
+    forgotForm.classList.remove('hidden');
+
+    document.getElementById('loginTab').classList.remove('active');
+    document.getElementById('signupTab').classList.remove('active');
+}
+
+// LOGIN
+async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const message = document.getElementById('loginMessage');
+
+    message.textContent = 'Logging in...';
+    message.style.color = '#A75D2A';
+
+    try {
+        const data = await Bakery.Auth.login(email, password);
+
+        if (!data.user || !data.user.role) {
+            throw new Error('User role was not returned by the server.');
+        }
+
+        if (data.user.role === 'admin') {
+            window.location.href = 'admin-dashboard-reference.html';
+        } else if (data.user.role === 'customer') {
+            window.location.href = 'home.html';
+        } else {
+            throw new Error('Unauthorized account role.');
+        }
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = 'red';
+    }
+}
+
+// SIGNUP
+async function handleSignup(event) {
+    event.preventDefault();
+
+    const inputs = signupForm.querySelectorAll('input');
+    const name = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const phone = inputs[2].value.trim();
+    const password = inputs[3].value;
+    const msg = document.getElementById('signupMessage');
+
+    msg.textContent = 'Creating account...';
+    msg.style.color = '#A75D2A';
+
+    try {
+        await Bakery.Auth.register({ name, email, phone, password });
+        msg.textContent = 'Account created successfully! Please login.';
+        msg.style.color = '#137333';
+        signupForm.reset();
+        setTimeout(() => {
+            msg.textContent = '';
+            switchTab('login');
+        }, 900);
+    } catch (error) {
+        msg.textContent = error.message;
+        msg.style.color = 'red';
+    }
+}
+
+// FORGOT PASSWORD
+async function handleForgot(event) {
+    event.preventDefault();
+    const msg = document.getElementById('forgotMessage');
+    msg.textContent = 'Please contact our bakery at info@defneyybakery.com or +94 76 234 5678 to reset your password.';
+    msg.style.color = '#A75D2A';
+}
+
+// CLOSE MODAL
+authModal.addEventListener('click', function(event) {
+    if (event.target === authModal) {
+        closeAuth();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeAuth();
+    }
+});
+
+// LOAD FEATURED CAKES FROM MONGODB & AUTH STATE
+document.addEventListener('DOMContentLoaded', async () => {
+    Bakery.Auth.initHeader();
+    try {
+        const products = await Bakery.Products.list();
+        const grid = document.getElementById('featuredGrid');
+        if (grid && Array.isArray(products) && products.length) {
+            const order = ['chocolate', 'vanilla', 'red-velvet', 'fruit'];
+            const sorted = [...products].sort((a, b) => {
+                const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            }).slice(0, 4);
+            const esc = Bakery.esc;
+            grid.innerHTML = sorted.map(p => {
+                const m = Bakery.Products.meta(p);
+                return `<div class="cake-card bg-white border border-[#EAE1D3] rounded-2xl p-4">
+<img src="${esc(m.image)}" class="w-full h-52 object-cover rounded-xl mb-4" alt="${esc(p.name)}">
+<span class="text-xs text-[#A75D2A] font-bold uppercase">${esc(m.badge)}</span>
+<h3 class="font-serif text-xl font-bold mt-2">${esc(p.name)}</h3>
+<p class="text-xs text-gray-500 mt-2">${esc(m.description)}</p>
+<div class="font-serif font-bold text-lg mt-5">${Bakery.Store.money(p.price)}</div>
+<a href="cake-customization-ui.html?cake=${encodeURIComponent(p.id)}" class="block text-center bg-[#31180F] text-white py-3 rounded-xl text-sm mt-4 hover:bg-[#4A2511]">Customize <i class="fa-solid fa-wand-magic-sparkles ml-2"></i></a>
+</div>`;
+            }).join('');
+        }
+    } catch (e) {
+        console.warn('Could not refresh featured cakes:', e.message);
+    }
+});
+</script>
+</body>
+</html>

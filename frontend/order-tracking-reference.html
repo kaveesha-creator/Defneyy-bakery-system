@@ -1,0 +1,1879 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Defneyy Bakery | Track Your Order</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #F8F4EC;
+            color: #2C1810;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .active-nav {
+            background: #3D1E10;
+            color: white !important;
+            border-radius: 10px;
+        }
+
+        .tracking-card {
+            transition: all 0.3s ease;
+        }
+
+        .tracking-card:hover {
+            box-shadow: 0 12px 25px rgba(44,24,16,0.08);
+        }
+
+        .step-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            z-index: 2;
+            position: relative;
+        }
+
+        .step-completed {
+            background: #3D1E10;
+            color: white;
+        }
+
+        .step-active {
+            background: #D68C45;
+            color: white;
+            box-shadow: 0 0 0 5px #F8E8D2;
+        }
+
+        .step-pending {
+            background: #EAE1D3;
+            color: #8A796B;
+        }
+
+        .progress-container {
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 24px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #EAE1D3;
+            z-index: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 50%;
+            background: #3D1E10;
+            transition: width 0.5s ease;
+        }
+
+        .status-pulse {
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.45;
+            }
+
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20,10,5,0.72);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            animation: popup 0.25s ease;
+        }
+
+        @keyframes popup {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .auth-tab.active {
+            background: #3D1E10;
+            color: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #A75D2A;
+            box-shadow: 0 0 0 2px rgba(167,93,42,0.12);
+        }
+
+        @media(max-width: 767px) {
+
+            .progress-line {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- ================================= -->
+<!-- HEADER -->
+<!-- ================================= -->
+
+<header class="bg-[#2D160D] text-white shadow-md sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+                h-20 flex items-center justify-between">
+
+        <!-- LOGO -->
+
+        <a href="home.html"
+           class="font-serif text-2xl sm:text-3xl font-bold tracking-wide">
+
+            Defneyy Bakery
+
+        </a>
+
+        <!-- ACCOUNT BUTTONS -->
+
+        <div class="flex items-center gap-3 sm:gap-6 text-sm font-medium">
+
+            <button onclick="openAuth('login')"
+                    class="hover:text-[#D68C45] transition">
+
+                <i class="fa-solid fa-right-to-bracket mr-1"></i>
+                <span class="hidden sm:inline">Login</span>
+
+            </button>
+
+            <button onclick="openAuth('signup')"
+                    class="hidden sm:block bg-[#9E5A2A]
+                    hover:bg-[#854b22] px-4 py-2.5 rounded-xl">
+
+                Sign Up
+
+            </button>
+
+            <a href="cake-customization-ui.html#order-summary"
+               class="bg-[#9E5A2A] hover:bg-[#854b22]
+               px-3 sm:px-4 py-2.5 rounded-xl
+               flex items-center gap-2">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span>My Cart (<span id="cartCount">0</span>)</span>
+
+            </a>
+
+            <button onclick="openAuth('login')"
+                    class="w-9 h-9 rounded-full bg-[#3D2218]
+                    flex items-center justify-center">
+
+                <i class="fa-solid fa-user"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="bg-[#6B371B] border-t border-[#824422]">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <nav class="flex items-center gap-2 sm:gap-5
+                        h-14 text-xs sm:text-sm font-medium overflow-x-auto">
+
+                <a href="home.html"
+                   class="px-4 py-2.5 rounded-lg
+                   text-white/80 hover:text-white
+                   hover:bg-[#3D1E10] whitespace-nowrap">
+
+                    <i class="fa-solid fa-house mr-1"></i>
+                    Home
+
+                </a>
+
+                <a href="cake-catalogue-reference.html"
+                   class="px-4 py-2.5 rounded-lg
+                   text-white/80 hover:text-white
+                   hover:bg-[#3D1E10] whitespace-nowrap">
+
+                    <i class="fa-solid fa-cake-candles mr-1"></i>
+                    Catalogue
+
+                </a>
+
+                <a href="order-tracking-reference.html"
+                   class="active-nav px-4 py-2.5 whitespace-nowrap">
+
+                    <i class="fa-solid fa-truck-fast mr-1"></i>
+                    My Orders
+
+                </a>
+
+                <a href="home.html#contact"
+                   class="px-4 py-2.5 rounded-lg
+                   text-white/80 hover:text-white
+                   hover:bg-[#3D1E10] whitespace-nowrap">
+
+                    <i class="fa-solid fa-envelope mr-1"></i>
+                    Contact
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================================= -->
+<!-- MAIN CONTENT -->
+<!-- ================================= -->
+
+<main class="flex-grow max-w-7xl mx-auto
+             px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="flex flex-col sm:flex-row
+                sm:items-center justify-between
+                gap-5 mb-8">
+
+        <div>
+
+            <p class="text-xs font-bold tracking-[3px]
+                      uppercase text-[#B56727] mb-3">
+
+                <i class="fa-solid fa-location-crosshairs mr-2"></i>
+                Order Management
+
+            </p>
+
+            <h1 class="font-serif text-3xl sm:text-4xl
+                       font-bold text-[#2C1810] mb-2">
+
+                Track Your Order
+
+            </h1>
+
+            <p class="text-sm text-[#6E655F]">
+
+                Follow your cake's journey from our bakery to your doorstep.
+
+            </p>
+
+        </div>
+
+
+        <!-- LIVE STATUS -->
+
+        <div class="inline-flex items-center gap-2
+                    bg-white border border-[#EAE1D3]
+                    px-4 py-3 rounded-xl shadow-sm
+                    text-xs sm:text-sm font-semibold">
+
+            <span class="w-2.5 h-2.5 rounded-full
+                         bg-green-500 status-pulse"></span>
+
+            Live Bakery Updates
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER LOOKUP -->
+
+    <section class="bg-white rounded-2xl border border-[#EAE1D3] shadow-sm p-4 sm:p-6 mb-8">
+
+        <form id="trackForm" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+
+            <input id="trackOrderInput"
+                   type="text"
+                   placeholder="Enter your Order ID (e.g. DB17...)"
+                   class="flex-1 bg-[#FAF5EE] border border-[#E5DAD0] rounded-xl px-4 py-3 text-sm">
+
+            <button type="submit"
+                    class="bg-[#31180F] hover:bg-[#4A2511] text-white px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition">
+
+                <i class="fa-solid fa-magnifying-glass mr-2"></i>
+                Track Order
+
+            </button>
+
+        </form>
+
+        <p id="trackError" class="text-xs text-[#6E655F] mt-2 hidden"></p>
+
+        <div id="myOrdersList" class="hidden mt-3 flex flex-wrap items-center gap-2 text-xs"></div>
+
+    </section>
+
+
+    <!-- ORDER NUMBER CARD -->
+
+    <div id="orderSummaryCard" class="bg-[#2D160D] text-white
+                rounded-2xl p-6 sm:p-8 mb-8">
+
+        <div class="flex flex-col sm:flex-row
+                    justify-between gap-5">
+
+            <div>
+
+                <p class="text-xs text-[#D68C45]
+                          font-bold tracking-[2px] uppercase mb-2">
+
+                    Order Reference
+
+                </p>
+
+                <h2 id="orderRefCode" class="font-serif text-2xl sm:text-3xl font-bold">
+
+                    #DB-2026-0143
+
+                </h2>
+
+                <p id="orderHeroItem" class="text-white/65 text-sm mt-2">
+
+                    Chocolate Cake - 2kg
+
+                </p>
+
+            </div>
+
+            <div class="sm:text-right">
+
+                <p class="text-xs text-white/60 mb-2">
+
+                    Current Order Status
+
+                </p>
+
+                <span id="orderHeroStatus" class="inline-flex items-center gap-2
+                             bg-[#D68C45]/20 text-[#E5A45E]
+                             border border-[#D68C45]/30
+                             px-4 py-2 rounded-full text-sm font-semibold">
+
+                    <i class="fa-solid fa-kitchen-set"></i>
+
+                    <span>In Preparation</span>
+
+                </span>
+
+                <p id="orderHeroDelivery" class="text-xs text-white/60 mt-3">
+
+                    Estimated Delivery: 4:00 PM
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- ORDER TRACKING PROGRESS -->
+    <!-- ================================= -->
+
+    <section id="orderProgressCard" class="tracking-card bg-white
+                    rounded-2xl border border-[#EAE1D3]
+                    shadow-sm p-6 sm:p-10 mb-8">
+
+        <div class="flex items-center gap-3 mb-9">
+
+            <div class="w-11 h-11 rounded-xl
+                        bg-[#FDF3E7] text-[#A75D2A]
+                        flex items-center justify-center text-lg">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+            </div>
+
+            <div>
+
+                <h2 class="font-serif text-xl sm:text-2xl font-bold">
+
+                    Order Progress
+
+                </h2>
+
+                <p class="text-xs text-[#7A6E65] mt-1">
+
+                    Track each stage of your order.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS STEPS -->
+
+        <div class="progress-container">
+
+            <div class="progress-line">
+
+                <div class="progress-fill"></div>
+
+            </div>
+
+
+            <div class="grid grid-cols-2 sm:grid-cols-3
+                        md:grid-cols-5 gap-7 relative z-10">
+
+
+                <!-- STEP 1 -->
+
+                <div class="flex flex-col items-center text-center">
+
+                    <div class="step-circle step-completed mb-3">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                    <h3 class="font-bold text-sm">
+
+                        Pending
+
+                    </h3>
+
+                    <p class="text-xs text-[#8A796B] mt-1">
+
+                        10:15 AM
+
+                    </p>
+
+                    <span class="text-[10px] text-green-700
+                                 font-semibold mt-2">
+
+                        Order Received
+
+                    </span>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="flex flex-col items-center text-center">
+
+                    <div class="step-circle step-completed mb-3">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                    <h3 class="font-bold text-sm">
+
+                        Confirmed
+
+                    </h3>
+
+                    <p class="text-xs text-[#8A796B] mt-1">
+
+                        10:20 AM
+
+                    </p>
+
+                    <span class="text-[10px] text-green-700
+                                 font-semibold mt-2">
+
+                        Order Accepted
+
+                    </span>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="flex flex-col items-center text-center">
+
+                    <div class="step-circle step-active mb-3">
+
+                        <i class="fa-solid fa-cake-candles"></i>
+
+                    </div>
+
+                    <h3 class="font-bold text-sm text-[#B56727]">
+
+                        In Preparation
+
+                    </h3>
+
+                    <p class="text-xs text-[#8A796B] mt-1">
+
+                        Currently
+
+                    </p>
+
+                    <span class="text-[10px] text-[#A75D2A]
+                                 bg-[#FDF3E7] border border-[#EED9C1]
+                                 rounded-md px-2 py-1 mt-2">
+
+                        Frosting & Styling
+
+                    </span>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="flex flex-col items-center text-center opacity-70">
+
+                    <div class="step-circle step-pending mb-3">
+
+                        <i class="fa-solid fa-box"></i>
+
+                    </div>
+
+                    <h3 class="font-medium text-sm">
+
+                        Ready
+
+                    </h3>
+
+                    <p class="text-xs text-[#8A796B] mt-1">
+
+                        Est. 2:00 PM
+
+                    </p>
+
+                    <span class="text-[10px] text-[#8A796B] mt-2">
+
+                        Awaiting
+
+                    </span>
+
+                </div>
+
+
+                <!-- STEP 5 -->
+
+                <div class="flex flex-col items-center
+                            text-center opacity-70 col-span-2 sm:col-span-1">
+
+                    <div class="step-circle step-pending mb-3">
+
+                        <i class="fa-solid fa-house"></i>
+
+                    </div>
+
+                    <h3 class="font-medium text-sm">
+
+                        Delivered
+
+                    </h3>
+
+                    <p class="text-xs text-[#8A796B] mt-1">
+
+                        Est. 4:00 PM
+
+                    </p>
+
+                    <span class="text-[10px] text-[#8A796B] mt-2">
+
+                        Awaiting
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- ORDER DETAILS -->
+    <!-- ================================= -->
+
+    <section id="orderDetailsCard" class="tracking-card bg-white
+                    rounded-2xl border border-[#EAE1D3]
+                    shadow-sm p-6 sm:p-10 mb-8">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="flex items-center gap-3
+                    pb-6 border-b border-[#F0E6D8]">
+
+            <div class="w-11 h-11 rounded-xl
+                        bg-[#FDF3E7] text-[#A75D2A]
+                        flex items-center justify-center text-lg">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+
+            </div>
+
+            <div>
+
+                <h2 class="font-serif text-xl sm:text-2xl font-bold">
+
+                    Order Details
+
+                </h2>
+
+                <p class="text-xs text-[#7A6E65] mt-1">
+
+                    Your order information and payment summary.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DETAILS GRID -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2
+                    gap-10 pt-7">
+
+
+            <!-- LEFT COLUMN -->
+
+            <div class="space-y-8">
+
+
+                <!-- ITEM DETAILS -->
+
+                <div>
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <i class="fa-solid fa-cake-candles
+                                  text-[#A75D2A]"></i>
+
+                        <h3 class="text-xs font-bold
+                                   tracking-wider text-[#8A796B] uppercase">
+
+                            Items & Customization
+
+                        </h3>
+
+                    </div>
+
+                    <div id="orderItemsContainer" class="bg-[#FAF6ED]
+                                border border-[#EAE1D3]
+                                rounded-xl p-4">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-16 h-16 rounded-xl
+                                        bg-[#F0E2D0] overflow-hidden
+                                        flex items-center justify-center">
+
+                                <i class="fa-solid fa-cake-candles
+                                          text-3xl text-[#A75D2A]"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-sm">
+
+                                    Chocolate Cake
+
+                                </h4>
+
+                                <p class="text-xs text-[#7A6E65] mt-1">
+
+                                    Quantity: 1
+
+                                </p>
+
+                                <p class="text-xs text-[#7A6E65]">
+
+                                    Weight: 2kg
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="border-t border-[#EAE1D3]
+                                    mt-4 pt-4">
+
+                            <p class="text-xs text-[#7A6E65]">
+
+                                Personalized Cake Message
+
+                            </p>
+
+                            <p class="font-serif italic
+                                      text-[#A75D2A] font-semibold mt-2">
+
+                                "Happy Birthday Aki!"
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERY SCHEDULE -->
+
+                <div>
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <i class="fa-solid fa-calendar-days
+                                  text-[#A75D2A]"></i>
+
+                        <h3 class="text-xs font-bold
+                                   tracking-wider text-[#8A796B] uppercase">
+
+                            Delivery Schedule
+
+                        </h3>
+
+                    </div>
+
+                    <p class="text-sm font-semibold">
+
+                        Delivery Date:
+
+                        <span id="orderDeliverySchedule" class="font-normal text-[#6E655F]">
+
+                            28/08/2026, 4:00 PM
+
+                        </span>
+
+                    </p>
+
+                    <p class="text-xs text-[#7A6E65] mt-2">
+
+                        <i class="fa-solid fa-truck-fast mr-1"></i>
+
+                        Standard Chilled Van Courier
+
+                    </p>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <div>
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <i class="fa-solid fa-credit-card
+                                  text-[#A75D2A]"></i>
+
+                        <h3 class="text-xs font-bold
+                                   tracking-wider text-[#8A796B] uppercase">
+
+                            Payment Summary
+
+                        </h3>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <p class="text-sm font-semibold">
+
+                            Payment Method:
+
+                            <span id="orderPaymentMethod" class="text-green-700">
+
+                                Paid (Rs. 5,300)
+
+                            </span>
+
+                        </p>
+
+                        <span id="orderPaymentBadge" class="bg-[#E6F4EA]
+                                     text-[#137333]
+                                     text-xs font-semibold
+                                     px-3 py-1 rounded-full">
+
+                            <i class="fa-solid fa-circle-check mr-1"></i>
+                            Recorded
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="space-y-8">
+
+
+                <!-- BAKERY STATUS -->
+
+                <div>
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <i class="fa-solid fa-kitchen-set
+                                  text-[#A75D2A]"></i>
+
+                        <h3 class="text-xs font-bold
+                                   tracking-wider text-[#8A796B] uppercase">
+
+                            Bakery Status
+
+                        </h3>
+
+                    </div>
+
+                    <p class="text-sm font-semibold">
+
+                        Scheduled Delivery Slot:
+
+                    </p>
+
+                    <p id="orderReadyTime" class="text-sm text-[#6E655F] mt-1">
+
+                        28/08/2026, 2:00 PM
+
+                    </p>
+
+                    <div class="flex items-center gap-2
+                                mt-3 text-xs font-semibold
+                                text-[#B56727]">
+
+                        <span class="w-2 h-2 rounded-full
+                                     bg-[#D68C45] status-pulse"></span>
+
+                        <span id="orderKitchenStatus">Baking kitchen on track</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERY ADDRESS -->
+
+                <div>
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <i class="fa-solid fa-location-dot
+                                  text-[#A75D2A]"></i>
+
+                        <h3 class="text-xs font-bold
+                                   tracking-wider text-[#8A796B] uppercase">
+
+                            Delivery Address
+
+                        </h3>
+
+                    </div>
+
+                    <div class="bg-[#FAF6ED]
+                                border border-[#EAE1D3]
+                                rounded-xl p-4">
+
+                        <p class="font-semibold text-sm">
+
+                            <i class="fa-solid fa-house
+                                      text-[#A75D2A] mr-2"></i>
+
+                            <span id="orderCustomerAddress">Colombo 05, Sri Lanka</span>
+
+                        </p>
+
+                        <p class="text-xs text-[#7A6E65] mt-3">
+
+                            <i class="fa-solid fa-phone mr-2"></i>
+
+                            <span id="orderCustomerPhone">+94 77 123 4567</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER TOTAL -->
+
+                <div class="bg-[#2D160D] text-white
+                            rounded-xl p-5">
+
+                    <div class="flex justify-between
+                                items-center mb-3">
+
+                        <span class="text-xs text-white/60">
+
+                            Subtotal
+
+                        </span>
+
+                        <span id="orderSubtotal" class="text-sm">
+
+                            Rs. 5,000
+
+                        </span>
+
+                    </div>
+
+                    <div class="flex justify-between
+                                items-center mb-4">
+
+                        <span class="text-xs text-white/60">
+
+                            Delivery Fee
+
+                        </span>
+
+                        <span id="orderDeliveryFee" class="text-sm">
+
+                            Rs. 300
+
+                        </span>
+
+                    </div>
+
+                    <div class="border-t border-white/20 pt-4
+                                flex justify-between items-center">
+
+                        <span class="font-semibold">
+
+                            Total Amount
+
+                        </span>
+
+                        <span id="orderTotal" class="font-serif text-xl
+                                     font-bold text-[#E5A45E]">
+
+                            Rs. 5,300
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- HELP BANNER -->
+    <!-- ================================= -->
+
+    <section class="bg-[#F1E8DA] rounded-2xl
+                    border border-[#EAE1D3]
+                    p-6 sm:p-8 mb-8">
+
+        <div class="flex flex-col sm:flex-row
+                    items-center justify-between gap-6">
+
+            <div class="flex items-center gap-4">
+
+                <div class="w-14 h-14 rounded-2xl
+                            bg-white text-[#A75D2A]
+                            flex items-center justify-center text-2xl">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 class="font-serif text-xl font-bold">
+
+                        Need Help With Your Order?
+
+                    </h3>
+
+                    <p class="text-xs text-[#6E655F] mt-2">
+
+                        Contact our bakery team for assistance.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="tel:+94762345678"
+               class="bg-[#31180F] hover:bg-[#4A2511]
+               text-white px-6 py-3 rounded-xl
+               text-sm font-semibold transition
+               flex items-center gap-2">
+
+                <i class="fa-solid fa-phone"></i>
+
+                Call Bakery
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- BOTTOM BUTTONS -->
+    <!-- ================================= -->
+
+    <div class="flex flex-col sm:flex-row
+                items-center justify-between gap-4 pt-2">
+
+        <a href="cake-catalogue-reference.html"
+           class="w-full sm:w-auto
+                  border border-[#8C5A23]
+                  text-[#8C5A23]
+                  hover:bg-[#8C5A23]
+                  hover:text-white
+                  px-6 py-3.5 rounded-xl
+                  text-sm font-semibold
+                  flex items-center justify-center gap-2 transition">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Continue Shopping
+
+        </a>
+
+
+        <button id="refreshOrderBtn" type="button"
+           class="w-full sm:w-auto
+                  bg-[#31180F] hover:bg-[#4A2511]
+                  text-white px-6 py-3.5 rounded-xl
+                  text-sm font-semibold
+                  flex items-center justify-center gap-2 transition">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+            Refresh Order
+
+        </button>
+
+    </div>
+
+
+</main>
+
+
+<!-- ================================= -->
+<!-- FOOTER -->
+<!-- ================================= -->
+
+<footer class="bg-[#2D160D] text-white py-10 mt-12">
+
+    <div class="max-w-7xl mx-auto
+                px-4 sm:px-6 lg:px-8">
+
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+
+            <!-- BRAND -->
+
+            <div>
+
+                <h3 class="font-serif text-2xl font-bold mb-3">
+
+                    Defneyy Bakery
+
+                </h3>
+
+                <p class="text-white/60 text-sm leading-7">
+
+                    Freshly baked with love.
+
+                    Making your special moments sweeter.
+
+                </p>
+
+                <div class="flex gap-4 text-xl
+                            text-[#D68C45] mt-5">
+
+                    <a href="#" aria-label="Facebook"
+                       class="hover:text-white transition">
+
+                        <i class="fa-brands fa-facebook"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="Instagram"
+                       class="hover:text-white transition">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="WhatsApp"
+                       class="hover:text-white transition">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h3 class="font-bold mb-4">
+
+                    Quick Links
+
+                </h3>
+
+                <div class="flex flex-col gap-3
+                            text-sm text-white/70">
+
+                    <a href="home.html"
+                       class="hover:text-[#D68C45] transition">
+
+                        <i class="fa-solid fa-house mr-2"></i>
+                        Home
+
+                    </a>
+
+                    <a href="cake-catalogue-reference.html"
+                       class="hover:text-[#D68C45] transition">
+
+                        <i class="fa-solid fa-cake-candles mr-2"></i>
+                        Catalogue
+
+                    </a>
+
+                    <a href="order-tracking-reference.html"
+                       class="hover:text-[#D68C45] transition">
+
+                        <i class="fa-solid fa-truck-fast mr-2"></i>
+                        My Orders
+
+                    </a>
+
+                    <a href="home.html#contact"
+                       class="hover:text-[#D68C45] transition">
+
+                        <i class="fa-solid fa-envelope mr-2"></i>
+                        Contact
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div>
+
+                <h3 class="font-bold mb-4">
+
+                    Contact Information
+
+                </h3>
+
+                <div class="flex flex-col gap-4
+                            text-sm text-white/70">
+
+                    <p>
+
+                        <i class="fa-solid fa-phone
+                                  text-[#D68C45] mr-2"></i>
+
+                        +94 76 234 5678
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope
+                                  text-[#D68C45] mr-2"></i>
+
+                        info@defneyybakery.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot
+                                  text-[#D68C45] mr-2"></i>
+
+                        Kandy, Sri Lanka
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="border-t border-white/10
+                    mt-9 pt-6 text-center
+                    text-xs text-white/50">
+
+            © 2026 Defneyy Bakery. All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================================= -->
+<!-- LOGIN / SIGNUP MODAL -->
+<!-- ================================= -->
+
+<div id="authModal" class="modal">
+
+    <div class="modal-content bg-white
+                w-full max-w-md rounded-2xl
+                overflow-hidden shadow-2xl">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="bg-[#2D160D] text-white p-6 relative">
+
+            <button onclick="closeAuth()"
+                    class="absolute right-5 top-5
+                    text-white/70 hover:text-white text-xl">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <h2 class="font-serif text-2xl font-bold">
+
+                Defneyy Bakery
+
+            </h2>
+
+            <p class="text-white/60 text-xs mt-2">
+
+                Welcome! Access your bakery account.
+
+            </p>
+
+        </div>
+
+
+        <!-- TABS -->
+
+        <div class="flex bg-[#F5EEE4] p-2 gap-2">
+
+            <button id="loginTab"
+                    onclick="switchTab('login')"
+                    class="auth-tab active flex-1 py-3
+                    rounded-xl text-sm font-semibold">
+
+                Login
+
+            </button>
+
+            <button id="signupTab"
+                    onclick="switchTab('signup')"
+                    class="auth-tab flex-1 py-3
+                    rounded-xl text-sm font-semibold">
+
+                Sign Up
+
+            </button>
+
+        </div>
+
+
+        <div class="p-6">
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm"
+                  onsubmit="handleLogin(event)">
+
+                <h3 class="font-serif text-xl font-bold mb-5">
+
+                    Welcome Back!
+
+                </h3>
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Email Address
+
+                </label>
+
+                <input id="loginEmail" type="email"
+                       required
+                       placeholder="Enter your email"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-4">
+
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Password
+
+                </label>
+
+                <input id="loginPassword" type="password"
+                       required
+                       placeholder="Enter your password"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-3">
+
+                <p id="loginMessage" class="text-xs mb-3"></p>
+
+
+                <button type="submit"
+                        class="w-full bg-[#31180F]
+                        hover:bg-[#4A2511] text-white
+                        py-3.5 rounded-xl text-sm font-semibold">
+
+                    Login to Account
+
+                </button>
+
+
+                <p class="text-xs text-center
+                          text-[#7A6E65] mt-5">
+
+                    Don't have an account?
+
+                    <button type="button"
+                            onclick="switchTab('signup')"
+                            class="text-[#A75D2A] font-bold">
+
+                        Sign Up
+
+                    </button>
+
+                </p>
+
+            </form>
+
+
+            <!-- SIGNUP FORM -->
+
+            <form id="signupForm"
+                  class="hidden"
+                  onsubmit="handleSignup(event)">
+
+                <h3 class="font-serif text-xl font-bold mb-5">
+
+                    Create Your Account
+
+                </h3>
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Full Name
+
+                </label>
+
+                <input type="text"
+                       required
+                       placeholder="Enter your full name"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-4">
+
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Email Address
+
+                </label>
+
+                <input type="email"
+                       required
+                       placeholder="Enter your email"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-4">
+
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Phone Number
+
+                </label>
+
+                <input type="tel"
+                       required
+                       placeholder="+94 7X XXX XXXX"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-4">
+
+
+                <label class="text-xs font-semibold block mb-2">
+
+                    Password
+
+                </label>
+
+                <input type="password"
+                       required
+                       minlength="6"
+                       placeholder="Create a password"
+                       class="w-full border border-[#E5DAD0]
+                       bg-[#FAF5EE] rounded-xl px-4 py-3
+                       text-sm mb-3">
+
+                <p id="signupMessage" class="text-xs mb-3"></p>
+
+
+                <button type="submit"
+                        class="w-full bg-[#9E5A2A]
+                        hover:bg-[#854b22] text-white
+                        py-3.5 rounded-xl text-sm font-semibold">
+
+                    Create Account
+
+                </button>
+
+
+                <p class="text-xs text-center
+                          text-[#7A6E65] mt-5">
+
+                    Already have an account?
+
+                    <button type="button"
+                            onclick="switchTab('login')"
+                            class="text-[#A75D2A] font-bold">
+
+                        Login
+
+                    </button>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+
+<script src="js/script.js"></script>
+<script>
+
+    // MODAL ELEMENTS
+
+    const authModal = document.getElementById('authModal');
+
+    const loginForm = document.getElementById('loginForm');
+
+    const signupForm = document.getElementById('signupForm');
+
+
+    // OPEN MODAL
+
+    function openAuth(type = 'login') {
+
+        authModal.classList.add('show');
+
+        switchTab(type);
+
+        document.body.style.overflow = 'hidden';
+
+    }
+
+
+    // CLOSE MODAL
+
+    function closeAuth() {
+
+        authModal.classList.remove('show');
+
+        document.body.style.overflow = 'auto';
+
+    }
+
+
+    // SWITCH LOGIN AND SIGNUP
+
+    function switchTab(type) {
+
+        loginForm.classList.add('hidden');
+
+        signupForm.classList.add('hidden');
+
+        document.getElementById('loginTab')
+                .classList.remove('active');
+
+        document.getElementById('signupTab')
+                .classList.remove('active');
+
+
+        if (type === 'login') {
+
+            loginForm.classList.remove('hidden');
+
+            document.getElementById('loginTab')
+                    .classList.add('active');
+
+        }
+
+        else if (type === 'signup') {
+
+            signupForm.classList.remove('hidden');
+
+            document.getElementById('signupTab')
+                    .classList.add('active');
+
+        }
+
+    }
+
+
+    // LOGIN
+
+    async function handleLogin(event) {
+
+        event.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const msg = document.getElementById('loginMessage');
+        msg.textContent = 'Logging in...';
+        msg.style.color = '#A75D2A';
+
+        try {
+            const data = await Bakery.Auth.login(email, password);
+            if (data.user?.role === 'admin') {
+                window.location.href = 'admin-dashboard-reference.html';
+                return;
+            }
+            window.location.reload();
+        } catch (err) {
+            msg.textContent = err.message;
+            msg.style.color = 'red';
+        }
+
+    }
+
+
+    // SIGNUP
+
+    async function handleSignup(event) {
+
+        event.preventDefault();
+        const inputs = signupForm.querySelectorAll('input');
+        const msg = document.getElementById('signupMessage');
+        msg.textContent = 'Creating account...';
+        msg.style.color = '#A75D2A';
+
+        try {
+            await Bakery.Auth.register({
+                name: inputs[0].value.trim(),
+                email: inputs[1].value.trim(),
+                phone: inputs[2].value.trim(),
+                password: inputs[3].value
+            });
+            msg.textContent = 'Account created successfully! Please login.';
+            msg.style.color = '#137333';
+            signupForm.reset();
+            setTimeout(() => {
+                msg.textContent = '';
+                switchTab('login');
+            }, 900);
+        } catch (err) {
+            msg.textContent = err.message;
+            msg.style.color = 'red';
+        }
+
+    }
+
+
+    // CLICK OUTSIDE TO CLOSE
+
+    authModal.addEventListener('click', function(event) {
+
+        if (event.target === authModal) {
+
+            closeAuth();
+
+        }
+
+    });
+
+
+    // ESCAPE KEY
+
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+
+            closeAuth();
+
+        }
+
+    });
+
+</script>
+
+<script>
+(() => {
+  const { Store, Orders, Auth, esc } = Bakery;
+  const $ = id => document.getElementById(id);
+  const statusIcons = {
+    'Pending': 'fa-clock',
+    'Confirmed': 'fa-circle-check',
+    'In Preparation': 'fa-kitchen-set',
+    'Ready': 'fa-box',
+    'Delivered': 'fa-house'
+  };
+  const kitchenNote = {
+    'Pending': 'Order received — awaiting confirmation',
+    'Confirmed': 'Order confirmed by our bakery team',
+    'In Preparation': 'Baking kitchen on track',
+    'Ready': 'Packed and ready for dispatch',
+    'Delivered': 'Delivered — enjoy your celebration!'
+  };
+
+  let currentOrderId = new URLSearchParams(location.search).get('id') || '';
+
+  function setSectionsVisible(show) {
+    ['orderSummaryCard', 'orderProgressCard', 'orderDetailsCard'].forEach(id => {
+      $(id).classList.toggle('hidden', !show);
+    });
+  }
+
+  function showTrackNotice(message, isError = false) {
+    const el = $('trackError');
+    el.textContent = message;
+    el.classList.remove('hidden', 'text-red-600', 'text-[#6E655F]');
+    el.classList.add(isError ? 'text-red-600' : 'text-[#6E655F]');
+  }
+
+  function hideTrackNotice() {
+    $('trackError').classList.add('hidden');
+  }
+
+  function renderOrder(o) {
+    currentOrderId = o.orderId;
+    $('trackOrderInput').value = o.orderId;
+    hideTrackNotice();
+    setSectionsVisible(true);
+
+    const items = Array.isArray(o.items) ? o.items : [];
+    const first = items[0] || {};
+    const idx = Math.max(0, Store.STATUSES.indexOf(o.status));
+
+    $('orderRefCode').textContent = '#' + o.orderId;
+    $('orderHeroItem').textContent = items.map(it => `${it.productName} - ${it.size}${it.quantity > 1 ? ' × ' + it.quantity : ''}`).join(', ');
+    $('orderHeroStatus').innerHTML = `<i class="fa-solid ${statusIcons[o.status] || 'fa-clock'}"></i><span>${esc(o.status)}</span>`;
+    $('orderHeroDelivery').textContent = 'Delivery: ' + (o.delivery?.date || '-') + ' · ' + (o.delivery?.time || '');
+
+    document.querySelectorAll('.progress-container .grid > div').forEach((el, n) => {
+      const done = n < idx || (o.status === 'Delivered' && n === idx);
+      const active = n === idx && o.status !== 'Delivered';
+      el.querySelector('.step-circle').className = 'step-circle mb-3 ' + (done ? 'step-completed' : active ? 'step-active' : 'step-pending');
+      el.classList.toggle('opacity-70', n > idx);
+      const timeP = el.querySelector('p');
+      if (timeP) timeP.textContent = done ? 'Completed' : active ? 'Current' : 'Pending';
+      const span = el.querySelector('span');
+      if (span) span.textContent = done ? 'Done' : active ? 'Current stage' : 'Awaiting';
+    });
+    document.querySelector('.progress-fill').style.width = (idx / 4 * 100) + '%';
+
+    $('orderItemsContainer').innerHTML = items.map((it, ix) => `
+      <div class="${ix > 0 ? 'border-t border-[#EAE1D3] mt-4 pt-4' : ''}">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-xl bg-[#F0E2D0] overflow-hidden flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-cake-candles text-3xl text-[#A75D2A]"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">${esc(it.productName)}</h4>
+            <p class="text-xs text-[#7A6E65] mt-1">Quantity: ${esc(it.quantity)} · Weight: ${esc(it.size)}</p>
+            <p class="text-xs text-[#7A6E65]">${esc([it.flavour, it.theme, it.frosting, it.colour].filter(Boolean).join(' · '))}</p>
+          </div>
+        </div>
+        <div class="border-t border-[#EAE1D3] mt-4 pt-4">
+          <p class="text-xs text-[#7A6E65]">Personalized Cake Message</p>
+          <p class="font-serif italic text-[#A75D2A] font-semibold mt-2">${it.inscription ? '"' + esc(it.inscription) + '"' : 'No inscription'}</p>
+        </div>
+      </div>
+    `).join('');
+
+    $('orderDeliverySchedule').textContent = (o.delivery?.date || '-') + ', ' + (o.delivery?.time || '-');
+    $('orderPaymentMethod').textContent = (o.payment?.method || '-') + ' (' + Store.money(o.totals?.total) + ')';
+    $('orderPaymentBadge').innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>' + (o.payment?.method === 'Cash on Delivery' ? 'Pay on Delivery' : 'Confirmed');
+    $('orderReadyTime').textContent = (o.delivery?.date || '-') + ', ' + (o.delivery?.time || '-');
+    $('orderKitchenStatus').textContent = kitchenNote[o.status] || 'Order in progress';
+    $('orderCustomerAddress').textContent = [o.customer?.name, o.customer?.address].filter(Boolean).join(' — ');
+    $('orderCustomerPhone').textContent = o.customer?.phone || '-';
+    $('orderSubtotal').textContent = Store.money((o.totals?.subtotal || 0) + (o.totals?.customizationFee || 0));
+    $('orderDeliveryFee').textContent = Store.money(o.totals?.deliveryFee || 0);
+    $('orderTotal').textContent = Store.money(o.totals?.total || 0);
+  }
+
+  async function loadOrder(id, pushHistory = false) {
+    const clean = String(id || '').trim();
+    if (!clean) return;
+    setSectionsVisible(false);
+    showTrackNotice('Looking up order #' + clean + '...', false);
+    try {
+      const order = await Orders.track(clean);
+      renderOrder(order);
+      if (pushHistory) {
+        history.replaceState(null, '', '?id=' + encodeURIComponent(order.orderId));
+      }
+    } catch (err) {
+      setSectionsVisible(false);
+      showTrackNotice(err.message || 'Order not found.', true);
+    }
+  }
+
+  $('trackForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = $('trackOrderInput').value.trim().replace(/^#/, '');
+    if (!val) {
+      showTrackNotice('Please enter your Order ID.', true);
+      return;
+    }
+    loadOrder(val, true);
+  });
+
+  $('refreshOrderBtn').addEventListener('click', () => {
+    if (currentOrderId) {
+      loadOrder(currentOrderId, false);
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const user = await Auth.initHeader();
+    if (currentOrderId) {
+      $('trackOrderInput').value = currentOrderId;
+      await loadOrder(currentOrderId, false);
+      return;
+    }
+
+    if (user) {
+      try {
+        const myOrders = await Orders.my();
+        if (Array.isArray(myOrders) && myOrders.length) {
+          const box = $('myOrdersList');
+          box.classList.remove('hidden');
+          box.innerHTML = '<span class="font-semibold text-[#6E655F]">Your recent orders:</span>' +
+            myOrders.map(o => `<button type="button" data-oid="${esc(o.orderId)}" class="px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E5DAD0] hover:bg-[#31180F] hover:text-white transition">#${esc(o.orderId)} (${esc(o.status)})</button>`).join('');
+          box.addEventListener('click', e => {
+            const oid = e.target.dataset.oid;
+            if (oid) loadOrder(oid, true);
+          });
+          renderOrder(myOrders[0]);
+          return;
+        }
+      } catch {}
+    }
+
+    setSectionsVisible(false);
+    showTrackNotice('Enter your Order ID above (for example, DB17...) to view live order progress from the bakery.', false);
+  });
+})();
+</script>
+</body>
+
+</html>
