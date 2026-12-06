@@ -2,7 +2,7 @@
    Connects to the Express + MongoDB backend using same-origin /api/* routes and httpOnly JWT cookies.
    Never stores passwords or permanent order records in localStorage. */
 (() => {
-  const API_BASE = location.protocol === 'file:' ? 'http://localhost:5001' : '';
+  const API_BASE = 'http://localhost:5000';
   const CART_KEY = 'defneyy.cart';
   const STATUSES = ['Pending', 'Confirmed', 'In Preparation', 'Ready', 'Delivered'];
 
