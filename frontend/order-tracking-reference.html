@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,8 +19,7 @@
     rel="stylesheet">
 
     <style>
-
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -108,15 +106,12 @@
         }
 
         @keyframes pulse {
-
             0%, 100% {
                 opacity: 1;
             }
-
             50% {
                 opacity: 0.45;
             }
-
         }
 
         .modal {
@@ -139,17 +134,14 @@
         }
 
         @keyframes popup {
-
             from {
                 opacity: 0;
                 transform: translateY(20px) scale(0.97);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
-
         }
 
         .auth-tab.active {
@@ -164,13 +156,10 @@
         }
 
         @media(max-width: 767px) {
-
             .progress-line {
                 display: none;
             }
-
         }
-
     </style>
 
 </head>
@@ -1233,7 +1222,7 @@
                     <a href="order-tracking-reference.html"
                        class="hover:text-[#D68C45] transition">
 
-                        <i class="fa-solid fa-truck-fast mr-2"></i>
+                        <i class="fa-solid fa-box mr-2"></i>
                         My Orders
 
                     </a>
@@ -1241,7 +1230,7 @@
                     <a href="home.html#contact"
                        class="hover:text-[#D68C45] transition">
 
-                        <i class="fa-solid fa-envelope mr-2"></i>
+                        <i class="fa-solid fa-phone mr-2"></i>
                         Contact
 
                     </a>
@@ -1257,7 +1246,7 @@
 
                 <h3 class="font-bold mb-4">
 
-                    Contact Information
+                    Contact Us
 
                 </h3>
 
@@ -1266,27 +1255,21 @@
 
                     <p>
 
-                        <i class="fa-solid fa-phone
-                                  text-[#D68C45] mr-2"></i>
-
+                        <i class="fa-solid fa-phone text-[#D68C45] mr-2"></i>
                         +94 76 234 5678
 
                     </p>
 
                     <p>
 
-                        <i class="fa-solid fa-envelope
-                                  text-[#D68C45] mr-2"></i>
-
+                        <i class="fa-solid fa-envelope text-[#D68C45] mr-2"></i>
                         info@defneyybakery.com
 
                     </p>
 
                     <p>
 
-                        <i class="fa-solid fa-location-dot
-                                  text-[#D68C45] mr-2"></i>
-
+                        <i class="fa-solid fa-location-dot text-[#D68C45] mr-2"></i>
                         Kandy, Sri Lanka
 
                     </p>
@@ -1298,11 +1281,7 @@
         </div>
 
 
-        <!-- COPYRIGHT -->
-
-        <div class="border-t border-white/10
-                    mt-9 pt-6 text-center
-                    text-xs text-white/50">
+        <div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/50">
 
             © 2026 Defneyy Bakery. All Rights Reserved.
 
@@ -1312,568 +1291,7 @@
 
 </footer>
 
-
-<!-- ================================= -->
-<!-- LOGIN / SIGNUP MODAL -->
-<!-- ================================= -->
-
-<div id="authModal" class="modal">
-
-    <div class="modal-content bg-white
-                w-full max-w-md rounded-2xl
-                overflow-hidden shadow-2xl">
-
-
-        <!-- MODAL HEADER -->
-
-        <div class="bg-[#2D160D] text-white p-6 relative">
-
-            <button onclick="closeAuth()"
-                    class="absolute right-5 top-5
-                    text-white/70 hover:text-white text-xl">
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-            <h2 class="font-serif text-2xl font-bold">
-
-                Defneyy Bakery
-
-            </h2>
-
-            <p class="text-white/60 text-xs mt-2">
-
-                Welcome! Access your bakery account.
-
-            </p>
-
-        </div>
-
-
-        <!-- TABS -->
-
-        <div class="flex bg-[#F5EEE4] p-2 gap-2">
-
-            <button id="loginTab"
-                    onclick="switchTab('login')"
-                    class="auth-tab active flex-1 py-3
-                    rounded-xl text-sm font-semibold">
-
-                Login
-
-            </button>
-
-            <button id="signupTab"
-                    onclick="switchTab('signup')"
-                    class="auth-tab flex-1 py-3
-                    rounded-xl text-sm font-semibold">
-
-                Sign Up
-
-            </button>
-
-        </div>
-
-
-        <div class="p-6">
-
-
-            <!-- LOGIN FORM -->
-
-            <form id="loginForm"
-                  onsubmit="handleLogin(event)">
-
-                <h3 class="font-serif text-xl font-bold mb-5">
-
-                    Welcome Back!
-
-                </h3>
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Email Address
-
-                </label>
-
-                <input id="loginEmail" type="email"
-                       required
-                       placeholder="Enter your email"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-4">
-
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Password
-
-                </label>
-
-                <input id="loginPassword" type="password"
-                       required
-                       placeholder="Enter your password"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-3">
-
-                <p id="loginMessage" class="text-xs mb-3"></p>
-
-
-                <button type="submit"
-                        class="w-full bg-[#31180F]
-                        hover:bg-[#4A2511] text-white
-                        py-3.5 rounded-xl text-sm font-semibold">
-
-                    Login to Account
-
-                </button>
-
-
-                <p class="text-xs text-center
-                          text-[#7A6E65] mt-5">
-
-                    Don't have an account?
-
-                    <button type="button"
-                            onclick="switchTab('signup')"
-                            class="text-[#A75D2A] font-bold">
-
-                        Sign Up
-
-                    </button>
-
-                </p>
-
-            </form>
-
-
-            <!-- SIGNUP FORM -->
-
-            <form id="signupForm"
-                  class="hidden"
-                  onsubmit="handleSignup(event)">
-
-                <h3 class="font-serif text-xl font-bold mb-5">
-
-                    Create Your Account
-
-                </h3>
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Full Name
-
-                </label>
-
-                <input type="text"
-                       required
-                       placeholder="Enter your full name"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-4">
-
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Email Address
-
-                </label>
-
-                <input type="email"
-                       required
-                       placeholder="Enter your email"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-4">
-
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Phone Number
-
-                </label>
-
-                <input type="tel"
-                       required
-                       placeholder="+94 7X XXX XXXX"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-4">
-
-
-                <label class="text-xs font-semibold block mb-2">
-
-                    Password
-
-                </label>
-
-                <input type="password"
-                       required
-                       minlength="6"
-                       placeholder="Create a password"
-                       class="w-full border border-[#E5DAD0]
-                       bg-[#FAF5EE] rounded-xl px-4 py-3
-                       text-sm mb-3">
-
-                <p id="signupMessage" class="text-xs mb-3"></p>
-
-
-                <button type="submit"
-                        class="w-full bg-[#9E5A2A]
-                        hover:bg-[#854b22] text-white
-                        py-3.5 rounded-xl text-sm font-semibold">
-
-                    Create Account
-
-                </button>
-
-
-                <p class="text-xs text-center
-                          text-[#7A6E65] mt-5">
-
-                    Already have an account?
-
-                    <button type="button"
-                            onclick="switchTab('login')"
-                            class="text-[#A75D2A] font-bold">
-
-                        Login
-
-                    </button>
-
-                </p>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ================================= -->
-<!-- JAVASCRIPT -->
-<!-- ================================= -->
-
 <script src="js/script.js"></script>
-<script>
-
-    // MODAL ELEMENTS
-
-    const authModal = document.getElementById('authModal');
-
-    const loginForm = document.getElementById('loginForm');
-
-    const signupForm = document.getElementById('signupForm');
-
-
-    // OPEN MODAL
-
-    function openAuth(type = 'login') {
-
-        authModal.classList.add('show');
-
-        switchTab(type);
-
-        document.body.style.overflow = 'hidden';
-
-    }
-
-
-    // CLOSE MODAL
-
-    function closeAuth() {
-
-        authModal.classList.remove('show');
-
-        document.body.style.overflow = 'auto';
-
-    }
-
-
-    // SWITCH LOGIN AND SIGNUP
-
-    function switchTab(type) {
-
-        loginForm.classList.add('hidden');
-
-        signupForm.classList.add('hidden');
-
-        document.getElementById('loginTab')
-                .classList.remove('active');
-
-        document.getElementById('signupTab')
-                .classList.remove('active');
-
-
-        if (type === 'login') {
-
-            loginForm.classList.remove('hidden');
-
-            document.getElementById('loginTab')
-                    .classList.add('active');
-
-        }
-
-        else if (type === 'signup') {
-
-            signupForm.classList.remove('hidden');
-
-            document.getElementById('signupTab')
-                    .classList.add('active');
-
-        }
-
-    }
-
-
-    // LOGIN
-
-    async function handleLogin(event) {
-
-        event.preventDefault();
-        const email = document.getElementById('loginEmail').value.trim();
-        const password = document.getElementById('loginPassword').value;
-        const msg = document.getElementById('loginMessage');
-        msg.textContent = 'Logging in...';
-        msg.style.color = '#A75D2A';
-
-        try {
-            const data = await Bakery.Auth.login(email, password);
-            if (data.user?.role === 'admin') {
-                window.location.href = 'admin-dashboard-reference.html';
-                return;
-            }
-            window.location.reload();
-        } catch (err) {
-            msg.textContent = err.message;
-            msg.style.color = 'red';
-        }
-
-    }
-
-
-    // SIGNUP
-
-    async function handleSignup(event) {
-
-        event.preventDefault();
-        const inputs = signupForm.querySelectorAll('input');
-        const msg = document.getElementById('signupMessage');
-        msg.textContent = 'Creating account...';
-        msg.style.color = '#A75D2A';
-
-        try {
-            await Bakery.Auth.register({
-                name: inputs[0].value.trim(),
-                email: inputs[1].value.trim(),
-                phone: inputs[2].value.trim(),
-                password: inputs[3].value
-            });
-            msg.textContent = 'Account created successfully! Please login.';
-            msg.style.color = '#137333';
-            signupForm.reset();
-            setTimeout(() => {
-                msg.textContent = '';
-                switchTab('login');
-            }, 900);
-        } catch (err) {
-            msg.textContent = err.message;
-            msg.style.color = 'red';
-        }
-
-    }
-
-
-    // CLICK OUTSIDE TO CLOSE
-
-    authModal.addEventListener('click', function(event) {
-
-        if (event.target === authModal) {
-
-            closeAuth();
-
-        }
-
-    });
-
-
-    // ESCAPE KEY
-
-    document.addEventListener('keydown', function(event) {
-
-        if (event.key === 'Escape') {
-
-            closeAuth();
-
-        }
-
-    });
-
-</script>
-
-<script>
-(() => {
-  const { Store, Orders, Auth, esc } = Bakery;
-  const $ = id => document.getElementById(id);
-  const statusIcons = {
-    'Pending': 'fa-clock',
-    'Confirmed': 'fa-circle-check',
-    'In Preparation': 'fa-kitchen-set',
-    'Ready': 'fa-box',
-    'Delivered': 'fa-house'
-  };
-  const kitchenNote = {
-    'Pending': 'Order received — awaiting confirmation',
-    'Confirmed': 'Order confirmed by our bakery team',
-    'In Preparation': 'Baking kitchen on track',
-    'Ready': 'Packed and ready for dispatch',
-    'Delivered': 'Delivered — enjoy your celebration!'
-  };
-
-  let currentOrderId = new URLSearchParams(location.search).get('id') || '';
-
-  function setSectionsVisible(show) {
-    ['orderSummaryCard', 'orderProgressCard', 'orderDetailsCard'].forEach(id => {
-      $(id).classList.toggle('hidden', !show);
-    });
-  }
-
-  function showTrackNotice(message, isError = false) {
-    const el = $('trackError');
-    el.textContent = message;
-    el.classList.remove('hidden', 'text-red-600', 'text-[#6E655F]');
-    el.classList.add(isError ? 'text-red-600' : 'text-[#6E655F]');
-  }
-
-  function hideTrackNotice() {
-    $('trackError').classList.add('hidden');
-  }
-
-  function renderOrder(o) {
-    currentOrderId = o.orderId;
-    $('trackOrderInput').value = o.orderId;
-    hideTrackNotice();
-    setSectionsVisible(true);
-
-    const items = Array.isArray(o.items) ? o.items : [];
-    const first = items[0] || {};
-    const idx = Math.max(0, Store.STATUSES.indexOf(o.status));
-
-    $('orderRefCode').textContent = '#' + o.orderId;
-    $('orderHeroItem').textContent = items.map(it => `${it.productName} - ${it.size}${it.quantity > 1 ? ' × ' + it.quantity : ''}`).join(', ');
-    $('orderHeroStatus').innerHTML = `<i class="fa-solid ${statusIcons[o.status] || 'fa-clock'}"></i><span>${esc(o.status)}</span>`;
-    $('orderHeroDelivery').textContent = 'Delivery: ' + (o.delivery?.date || '-') + ' · ' + (o.delivery?.time || '');
-
-    document.querySelectorAll('.progress-container .grid > div').forEach((el, n) => {
-      const done = n < idx || (o.status === 'Delivered' && n === idx);
-      const active = n === idx && o.status !== 'Delivered';
-      el.querySelector('.step-circle').className = 'step-circle mb-3 ' + (done ? 'step-completed' : active ? 'step-active' : 'step-pending');
-      el.classList.toggle('opacity-70', n > idx);
-      const timeP = el.querySelector('p');
-      if (timeP) timeP.textContent = done ? 'Completed' : active ? 'Current' : 'Pending';
-      const span = el.querySelector('span');
-      if (span) span.textContent = done ? 'Done' : active ? 'Current stage' : 'Awaiting';
-    });
-    document.querySelector('.progress-fill').style.width = (idx / 4 * 100) + '%';
-
-    $('orderItemsContainer').innerHTML = items.map((it, ix) => `
-      <div class="${ix > 0 ? 'border-t border-[#EAE1D3] mt-4 pt-4' : ''}">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-xl bg-[#F0E2D0] overflow-hidden flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-cake-candles text-3xl text-[#A75D2A]"></i>
-          </div>
-          <div>
-            <h4 class="font-bold text-sm">${esc(it.productName)}</h4>
-            <p class="text-xs text-[#7A6E65] mt-1">Quantity: ${esc(it.quantity)} · Weight: ${esc(it.size)}</p>
-            <p class="text-xs text-[#7A6E65]">${esc([it.flavour, it.theme, it.frosting, it.colour].filter(Boolean).join(' · '))}</p>
-          </div>
-        </div>
-        <div class="border-t border-[#EAE1D3] mt-4 pt-4">
-          <p class="text-xs text-[#7A6E65]">Personalized Cake Message</p>
-          <p class="font-serif italic text-[#A75D2A] font-semibold mt-2">${it.inscription ? '"' + esc(it.inscription) + '"' : 'No inscription'}</p>
-        </div>
-      </div>
-    `).join('');
-
-    $('orderDeliverySchedule').textContent = (o.delivery?.date || '-') + ', ' + (o.delivery?.time || '-');
-    $('orderPaymentMethod').textContent = (o.payment?.method || '-') + ' (' + Store.money(o.totals?.total) + ')';
-    $('orderPaymentBadge').innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>' + (o.payment?.method === 'Cash on Delivery' ? 'Pay on Delivery' : 'Confirmed');
-    $('orderReadyTime').textContent = (o.delivery?.date || '-') + ', ' + (o.delivery?.time || '-');
-    $('orderKitchenStatus').textContent = kitchenNote[o.status] || 'Order in progress';
-    $('orderCustomerAddress').textContent = [o.customer?.name, o.customer?.address].filter(Boolean).join(' — ');
-    $('orderCustomerPhone').textContent = o.customer?.phone || '-';
-    $('orderSubtotal').textContent = Store.money((o.totals?.subtotal || 0) + (o.totals?.customizationFee || 0));
-    $('orderDeliveryFee').textContent = Store.money(o.totals?.deliveryFee || 0);
-    $('orderTotal').textContent = Store.money(o.totals?.total || 0);
-  }
-
-  async function loadOrder(id, pushHistory = false) {
-    const clean = String(id || '').trim();
-    if (!clean) return;
-    setSectionsVisible(false);
-    showTrackNotice('Looking up order #' + clean + '...', false);
-    try {
-      const order = await Orders.track(clean);
-      renderOrder(order);
-      if (pushHistory) {
-        history.replaceState(null, '', '?id=' + encodeURIComponent(order.orderId));
-      }
-    } catch (err) {
-      setSectionsVisible(false);
-      showTrackNotice(err.message || 'Order not found.', true);
-    }
-  }
-
-  $('trackForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const val = $('trackOrderInput').value.trim().replace(/^#/, '');
-    if (!val) {
-      showTrackNotice('Please enter your Order ID.', true);
-      return;
-    }
-    loadOrder(val, true);
-  });
-
-  $('refreshOrderBtn').addEventListener('click', () => {
-    if (currentOrderId) {
-      loadOrder(currentOrderId, false);
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', async () => {
-    const user = await Auth.initHeader();
-    if (currentOrderId) {
-      $('trackOrderInput').value = currentOrderId;
-      await loadOrder(currentOrderId, false);
-      return;
-    }
-
-    if (user) {
-      try {
-        const myOrders = await Orders.my();
-        if (Array.isArray(myOrders) && myOrders.length) {
-          const box = $('myOrdersList');
-          box.classList.remove('hidden');
-          box.innerHTML = '<span class="font-semibold text-[#6E655F]">Your recent orders:</span>' +
-            myOrders.map(o => `<button type="button" data-oid="${esc(o.orderId)}" class="px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E5DAD0] hover:bg-[#31180F] hover:text-white transition">#${esc(o.orderId)} (${esc(o.status)})</button>`).join('');
-          box.addEventListener('click', e => {
-            const oid = e.target.dataset.oid;
-            if (oid) loadOrder(oid, true);
-          });
-          renderOrder(myOrders[0]);
-          return;
-        }
-      } catch {}
-    }
-
-    setSectionsVisible(false);
-    showTrackNotice('Enter your Order ID above (for example, DB17...) to view live order progress from the bakery.', false);
-  });
-})();
-</script>
 </body>
 
 </html>
